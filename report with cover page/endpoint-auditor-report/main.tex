@@ -1,0 +1,1114 @@
+% Endpoint Compliance Auditor -- detailed project report.
+% Compile twice with pdfLaTeX, or choose main.tex in Overleaf.
+% The supplied PDF's FIRST page is included verbatim as the cover.
+% IMPORTANT: it currently says ToxiFeed; replace cover.pdf with a corrected
+% cover before final submission if those title/course/date details do not apply.
+% The 12 captured UI screenshots are bundled; missing files fall back to placeholders.
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=30mm,right=25mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks,pdfpagelabels]{hyperref}
+\hypersetup{pdftitle={Endpoint Compliance Auditor: Project Report},
+  pdfsubject={Endpoint inventory, vulnerability matching and compliance workspace}}
+\definecolor{accent}{HTML}{173E62}
+\definecolor{pale}{HTML}{F2F5F8}
+\definecolor{muted}{HTML}{586777}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{15pt}
+\setlist{nosep,leftmargin=*}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Endpoint Compliance Auditor}
+\fancyhead[R]{\small Project Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{accent}}
+  {\large CHAPTER \thechapter}{8pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-12pt}{18pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.7em}{}
+\captionsetup{font=small,labelfont=bf}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  frame=single,rulecolor=\color{muted},backgroundcolor=\color{pale},
+  aboveskip=10pt,belowskip=10pt}
+\emergencystretch=3em
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\statusnote}[1]{\begin{quote}\small\textbf{Implementation status.} #1\end{quote}}
+% Usage: \screenshot{filename.png}{caption}{label}{what to capture}
+% Add the named image to screenshots/; no LaTeX edits are needed.
+\newcommand{\screenshot}[4]{%
+  \begin{figure}[H]
+  \centering
+  \IfFileExists{screenshots/#1}{%
+    \includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{screenshots/#1}%
+  }{%
+    \fcolorbox{muted}{pale}{%
+      \begin{minipage}[c][0.27\textheight][c]{0.92\linewidth}
+      \centering\textbf{SCREENSHOT PLACEHOLDER}\par\medskip
+      {\small\code{screenshots/#1}}\par\medskip
+      {\small #4}
+      \end{minipage}}%
+  }
+  \caption{#2}\label{#3}
+  \end{figure}%
+}
+
+\begin{document}
+\pagenumbering{gobble}
+% Exclude the supplied PDF's old contents and introduction (pages 2--4).
+\includepdf[pages={1},pagecommand={},fitpaper=true]{cover.pdf}
+\clearpage
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Endpoint security information is often distributed across software inventories,
+vulnerability feeds, application policies and configuration checklists. A finding
+is useful only when an analyst can identify the affected installation, understand
+the evidence and determine an appropriate remediation action. The Endpoint
+Compliance Auditor project addresses this workflow through a deterministic Python
+matching engine and a local browser workspace.
+
+The implemented system validates structured JSON using strict Pydantic models,
+normalizes product identities, compares versions using an explicitly documented
+grammar, evaluates affected ranges and produces branch-aware patch proposals.
+Its browser interface provides seven views covering fleet overview, endpoints,
+application-control references, vulnerabilities, patch proposals, baseline
+references and evidence exports. It supports search, filters, JSON imports,
+inspectable evidence and JSON/CSV downloads without a hosted service or frontend
+build pipeline.
+
+The reference dataset contains 60 software installations across eight assets,
+ten advisories and a 15-item security checklist. Repository validation records
+10 matched vulnerability findings and seven patch proposals. A fresh execution
+of the current unit and HTTP suite during report preparation passed all 49 tests.
+The repository also records 24 successful Chromium checks; these browser results
+are prior evidence, rather than a new browser run for this report.
+
+The report distinguishes executable functionality from authored reference data
+and planned capabilities. Application-policy evaluation, live baseline scoring,
+risk optimization and the complete audit CLI remain future work. The mandatory
+Phase 2 Hypothesis gate is recorded as blocked. Consequently, reference compliance
+percentages and application decisions are not presented as measured production
+security outcomes. Twelve actual browser screenshots are included throughout the
+report, covering the desktop views, evidence dialogs and responsive mobile layout.
+
+\textbf{Keywords:} endpoint inventory, compliance auditing, version comparison,
+vulnerability matching, patch proposals, deterministic evidence, local dashboard.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\chapter*{Abbreviations}
+\addcontentsline{toc}{chapter}{Abbreviations}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Term & Meaning \\
+\midrule
+API & Application Programming Interface \\
+CLI & Command-Line Interface \\
+CP-SAT & Constraint Programming / SAT-based optimization solver \\
+CSP & Content Security Policy \\
+CSV & Comma-Separated Values \\
+CVSS & Common Vulnerability Scoring System \\
+DP & Dynamic Programming \\
+EDR & Endpoint Detection and Response \\
+HTTP & Hypertext Transfer Protocol \\
+JSON & JavaScript Object Notation \\
+NFKC & Unicode Normalization Form Compatibility Composition \\
+OS & Operating System \\
+OSV & Open Source Vulnerabilities \\
+SLA & Service-Level Agreement \\
+UI & User Interface \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\pagenumbering{arabic}
+\chapter{Introduction}
+\section{Background}
+An endpoint inventory describes installed software, but an inventory alone cannot
+establish whether a program is vulnerable, whether its publisher is approved or
+whether its host satisfies a configuration baseline. These questions require
+different sources and different decision rules. Even after an affected program
+is identified, an analyst must determine which fixed release applies to the
+installed branch and whether installation time, reboot requirements and
+dependencies constrain remediation.
+
+This project investigates a common evidence model for these activities. Its
+implemented foundation is a typed data layer and a version-aware vulnerability
+matcher. A local dashboard makes that foundation usable for inspection and
+demonstration. The larger specification extends the same architecture to policy
+evaluation, weighted compliance and constrained patch scheduling~\cite{spec}.
+
+\section{Problem Statement}
+Given per-asset software inventory and a structured advisory feed, the immediate
+problem is to identify affected installations reliably and explain each match.
+Simple text comparison is insufficient: version \code{1.10} must sort after
+\code{1.9}, a release candidate can precede its fixed release, and one advisory
+can describe multiple release branches. Product identity also needs explicit
+normalization so formatting differences are handled without introducing fuzzy
+matches between unrelated software.
+
+The broader project problem is to combine these findings with application-control
+and baseline evidence, then select remediation work within maintenance limits.
+This broader outcome is a design objective; the current repository implements
+the matching foundation and presentation workflow rather than the full pipeline.
+
+\section{Objectives}
+\begin{enumerate}
+\item Define strict, bounded contracts for inventory, assets, approvals, advisories,
+checklists, maintenance windows and optional compensating controls.
+\item Implement predictable version ordering and affected-range membership.
+\item Match exact canonical product identities and explicit aliases.
+\item Produce evidence-bearing vulnerability findings and deduplicated patch proposals.
+\item Offer a local interface for inspection, imports and evidence exports.
+\item Maintain independently authored fixtures and make validation gaps visible.
+\item Establish a phased design for future policy, compliance and scheduling engines.
+\end{enumerate}
+
+\section{Scope and Deliverables}
+The current system reads JSON representations of endpoint data. It does not scan
+hosts, deploy agents, install patches or enforce application execution rules.
+Audited filesystem paths remain strings and are never opened. Signer information
+is an inventory assertion; it is not cryptographically verified.
+
+Current deliverables include Python source, exported JSON Schemas, deterministic
+fixtures, unit tests, a local HTTP service and HTML/CSS/JavaScript assets. The
+project additionally contains documented assumptions and validation records.
+This report explains those artifacts and the remaining implementation phases.
+
+\section{Report Organization}
+Chapter 2 analyzes the workflow and proposed system. Chapter 3 states requirements.
+Chapters 4 and 5 explain architecture and algorithms. Chapter 6 describes the
+implementation and operation. Chapter 7 provides interface documentation and
+screenshot locations. Chapter 8 presents validation and reference results.
+Chapter 9 discusses limitations, and Chapter 10 concludes with future work.
+
+\chapter{System Analysis}
+\section{Existing Workflow}
+A typical manual workflow starts by exporting installed software, locating
+advisories, comparing versions and maintaining a remediation spreadsheet.
+Application approvals and configuration checks may be stored separately. This
+creates several reconciliation tasks: identifying which software belongs to
+which endpoint, distinguishing advisory counts from installation counts, and
+retaining evidence for a later review.
+
+For this project, these are workflow motivations rather than findings from an
+external survey. No organizational deployment study or commercial-product
+benchmark has been performed.
+
+\section{Limitations Addressed}
+\begin{itemize}
+\item \textbf{Ambiguous software identity:} spelling and formatting variations can
+create inconsistent joins between inventory and feed records.
+\item \textbf{Incorrect version ordering:} lexical comparisons can misclassify
+numeric releases and prereleases.
+\item \textbf{Branch confusion:} a fixed version from one affected range may not
+be the appropriate target for an installation in another range.
+\item \textbf{Repeated actions:} multiple advisories affecting one installation
+should not automatically become multiple patch installations.
+\item \textbf{Missing evidence:} a vulnerability count without its product,
+installed version and affected range is difficult to verify.
+\item \textbf{Misleading unknowns:} an unsupported version string should remain
+unresolved rather than being classified as safe.
+\end{itemize}
+
+\section{Proposed System}
+The proposed complete system combines application-policy evaluation, vulnerability
+matching, configuration compliance and risk-aware remediation planning. Its
+implemented subset accepts validated inputs, performs vulnerability matching,
+constructs patch proposals and exposes the results through a browser workspace.
+
+\begin{table}[H]
+\centering\small
+\caption{Capability status in the inspected repository}
+\label{tab:status}
+\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}Y@{}}
+\toprule
+Capability & Current status \\
+\midrule
+Input contracts and JSON Schemas & Implemented; Phase 1 gate recorded as complete. \\
+Version comparison and matching & Implemented; deterministic tests pass; required Hypothesis gate remains blocked. \\
+Branch-aware patch proposals & Implemented; includes target, duration, dependencies and reboot flag. \\
+Local dashboard and exports & Implemented and separately validated. \\
+Application-policy decisions & Authored expectations displayed for the reference dataset; engine pending. \\
+Baseline percentages & Authored reference fractions; live scoring engine pending. \\
+Risk-optimal scheduling & Pending; proposal cards are not scheduled work. \\
+Full audit / comparison CLI & Pending; current CLI provides the \code{ui} command. \\
+Compensating controls and trends & Planned stretch capabilities. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Users and Use Cases}
+The primary user is a security analyst reviewing a supplied dataset. The analyst
+loads the workspace, identifies affected endpoints, inspects range evidence and
+exports the findings. A demonstrator can also inspect reference policy decisions
+and baseline fractions while explaining that these are fixtures. A developer can
+use the same dataset and tests to extend the pure matching core.
+
+\section{Feasibility}
+The implemented runtime uses Python 3.11 or newer, Pydantic 2 and a browser. Static
+web assets are served directly, avoiding a frontend dependency build. The core
+matching functions do not need network access or live endpoint access. The main
+engineering constraint is validation completeness: development and optimization
+packages recorded as unavailable must be installed before blocked gates can be
+completed. Operational suitability for large fleets remains unmeasured.
+
+\chapter{System Requirements}
+\section{Functional Requirements}
+\begin{longtable}{@{}p{0.10\linewidth}p{0.58\linewidth}p{0.24\linewidth}@{}}
+\caption{Functional requirements and implementation coverage}\label{tab:functional}\\
+\toprule ID & Requirement & Coverage \\
+\midrule\endfirsthead
+\toprule ID & Requirement & Coverage \\
+\midrule\endhead
+FR1 & Accept inventory, assets, approved rules, advisories, checklist and schedule JSON. & Implemented. \\
+FR2 & Validate field types, bounds, unique identifiers and references. & Implemented. \\
+FR3 & Compare supported numeric versions, epochs and prereleases. & Implemented. \\
+FR4 & Evaluate introduced, fixed and last-affected boundaries. & Implemented. \\
+FR5 & Keep unsupported installed versions separate from proven findings. & Implemented. \\
+FR6 & Produce evidence-bearing findings and per-install patch proposals. & Implemented. \\
+FR7 & Search, filter and inspect endpoint and software records. & Implemented UI. \\
+FR8 & Import JSON and export workspace JSON and findings CSV. & Implemented UI. \\
+FR9 & Evaluate live ALLOW/DENY policy outcomes. & Planned engine; references only. \\
+FR10 & Calculate live per-asset and fleet baseline scores. & Planned engine; references only. \\
+FR11 & Optimize work across windows, dependencies and reboot costs. & Planned. \\
+FR12 & Produce the complete audit and 30/60/90-day remediation report. & Planned. \\
+\bottomrule
+\end{longtable}
+
+\section{Non-Functional Requirements}
+\subsection{Correctness and Explainability}
+Version and range behavior must follow the repository's explicit grammar rather
+than implicit library behavior. Findings must expose the affected asset, product,
+installed version, advisory, matching range and fix status. Invalid ranges and
+conflicting patch durations must be surfaced as input errors.
+
+\subsection{Determinism}
+The user supplies an explicit audit date through \code{--as-of}. Core matching
+collections are sorted by explicit keys, stable identifiers derive from evidence
+subjects, and fixture generation is deterministic. Complete byte-identical audit
+JSON/Markdown/HTML is a future whole-pipeline acceptance criterion; the full
+pipeline does not yet exist.
+
+\subsection{Security and Privacy}
+Inputs are untrusted. Validation rejects forbidden fields, malformed hashes,
+NUL characters, excessive nesting and invalid references. The local service
+limits request bodies to 50 MB, restricts routes, rejects cross-origin matching
+requests and sends security headers. Displayed strings are escaped, and CSV
+exports neutralize spreadsheet formula prefixes. No hosted upload is part of
+the documented application workflow~\cite{assumptions,ui-validation}.
+
+\subsection{Usability and Portability}
+The dashboard supports desktop and narrow-screen layouts, keyboard interaction,
+search, pagination, modal dialogs and evidence inspectors. It uses local assets
+without a CDN. The Windows launcher locates Python with Pydantic 2, while the
+package entry point supports other systems with a suitable Python environment.
+
+\section{Software and Hardware}
+\begin{table}[H]
+\centering\small
+\caption{Execution and development environment}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}Y@{}}
+\toprule Component & Requirement or role \\
+\midrule
+Python & Version 3.11 or newer. \\
+Pydantic & Version 2 or newer; runtime contracts. \\
+Browser & Modern browser for local HTML, CSS and JavaScript. \\
+Development tools & pytest, Hypothesis, packaging, mypy, Ruff and pytest-cov. \\
+Planned solver & Optional OR-Tools extra for future CP-SAT scheduling. \\
+Network & Loopback access for UI; external access is not needed for fixture matching. \\
+Hardware & General-purpose computer; no GPU dependency in the current implementation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+No experimentally established CPU, memory or fleet-size minimum is available.
+The specification's large-dataset performance target is discussed as future
+validation, rather than as a measured system requirement already achieved.
+
+\chapter{System Design and Architecture}
+\section{Architectural Approach}
+The project separates a pure computation core from an I/O boundary. Typed models,
+version parsing and vulnerability matching operate on in-memory values. The CLI
+loads fixture files, validates uploads and serves the local web application. The
+browser renders the resulting payload and manages analyst interactions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm,
+  box/.style={draw=accent,rounded corners,fill=pale,align=center,
+    text width=10cm,minimum height=10mm,font=\small},
+  arr/.style={-{Latex},thick,draw=accent}]
+\node[box] (inputs) {JSON inputs: inventory, assets, approvals, advisories, checklist, windows};
+\node[box,below=of inputs] (models) {Strict Pydantic contracts and cross-reference validation};
+\node[box,below=of models] (core) {Pure core: canonical product keys, version ordering, affected-range matching};
+\node[box,below=of core] (output) {Findings \quad Patch proposals \quad Unknown versions \quad Input errors};
+\node[box,below=of output] (http) {Loopback HTTP boundary: GET /api/data and POST /api/match};
+\node[box,below=of http] (ui) {Browser workspace: seven views, evidence inspectors, JSON/CSV exports};
+\draw[arr] (inputs)--(models);
+\draw[arr] (models)--(core);
+\draw[arr] (core)--(output);
+\draw[arr] (output)--(http);
+\draw[arr] (http)--(ui);
+\end{tikzpicture}
+\caption{Architecture of the currently implemented system}
+\label{fig:architecture}
+\end{figure}
+
+\section{Data Contracts}
+\begin{longtable}{@{}p{0.21\linewidth}p{0.71\linewidth}@{}}
+\caption{Principal data models}\label{tab:models}\\
+\toprule Model & Main fields and purpose \\
+\midrule\endfirsthead
+\toprule Model & Main fields and purpose \\
+\midrule\endhead
+Program & Asset ID, product name, path, signer, SHA-256, version, optional signature assertion and writable override. Represents an installation. \\
+Asset & Asset ID, hostname, OS, criticality, allowed window IDs, reboot minutes and configuration facts. \\
+Approved & Hash allowlist, publisher rules, path rules, explicit denies and pinned path/hash pairs. Accepted now for future policy evaluation. \\
+AffectedRange & Introduced boundary and optional fixed or last-affected upper boundary. \\
+Advisory & ID, product, aliases, affected ranges, CVSS, exploitation state, attack vector, fix flag, patch minutes and dependencies. \\
+Window & Window ID, start-day offset and capacity in minutes. \\
+ChecklistItem & ID, title, weight, OS applicability and predicate. \\
+Control & Control ID, mitigated vectors, effectiveness assumption and explanatory note. \\
+FixtureInputs & Aggregate input bundle plus uniqueness, identity and dependency checks. \\
+\bottomrule
+\end{longtable}
+
+Models use strict types, reject extra fields and disallow non-finite numeric
+values. Program SHA-256 values must contain exactly 64 hexadecimal digits and
+are normalized to lowercase. Text limits are field-specific: ordinary names are
+bounded to 256 characters, version strings to 128 and inventory paths to 4096.
+Collections are bounded, nested values deeper than 16 levels are rejected, and
+raw duplicate installation keys \code{(asset_id, path)} are invalid.
+
+Cross-reference validation checks that inventory assets exist, asset window
+references exist and advisory dependencies refer to known advisories. Dependency
+cycles are detected through iterative topological elimination. Canonical path
+collision detection belongs to the future path normalization stage; the current
+matcher receives the supplied path literally.
+
+\section{Output Model}
+A vulnerability finding includes a stable finding ID, asset ID, program key,
+advisory ID, canonical product, install path, installed version, matched range,
+fixed version, exploitation state, CVSS, status and evidence. A patch proposal
+records a stable action ID, target version, resolved advisory IDs, duration,
+reboot flag and external dependencies.
+
+Unknown-version records are a separate type with reason
+\code{UNKNOWN_VERSION}. Matching errors use explicit reason codes such as
+\code{INVALID_RANGE} and \code{CONFLICTING_PATCH_DURATION}. This separation
+prevents uncertainty from being silently merged into positive findings or safe
+inventory counts.
+
+\section{Reference Data Boundary}
+For the packaged fixture, the server loads expected policy decisions and baseline
+fractions from the expected-data directory. These are included separately under
+\code{reference}. For uploaded datasets, that reference object is absent. The UI
+therefore displays no invented live application decision or baseline score for
+an import. Capability metadata also states the implementation status of matching,
+policy, baseline and scheduler components.
+
+\section{Repository Organization}
+\begin{lstlisting}
+endpoint-auditor/
+  README.md, ASSUMPTIONS.md, VALIDATION.md, UI_VALIDATION.md
+  pyproject.toml, Makefile, start-ui.ps1
+  schemas/                 Exported JSON Schemas
+  src/auditor/
+    models.py              Strict input contracts
+    versions.py            Parsing, comparison, range membership
+    vulnmatch.py           Findings and patch proposals
+    cli.py                 Local HTTP service and input boundary
+    web/index.html         Application shell
+    web/styles.css         Responsive presentation
+    web/app.js             Views, interaction, import/export
+  tests/data/              Fixtures and authored expectations
+  tests/unit/              Contract, matcher and HTTP tests
+  tests/property/          Required property-test source
+  tools/                   Phase gates and UI validation tools
+\end{lstlisting}
+
+\chapter{Methodology and Algorithms}
+\section{Development Methodology}
+The specification defines gated phases. Phase 1 establishes contracts, assumptions
+and independent expectations. Phase 2 introduces version comparison and matching.
+Later phases add path and policy evaluation, risk and scheduling, compliance and
+reporting, comparative evaluation and stretch features. A phase may advance only
+after its mandatory checks pass~\cite{spec}.
+
+Phase 1 is recorded as complete. Phase 2 has passing deterministic tests but a
+blocked mandatory Hypothesis gate. Phases 3--7 have not started. The UI was added
+as separately requested work and does not change the core gate status.
+
+\section{Independent Fixture Construction}
+The case file \code{tests/data/cases.yaml} uses JSON syntax, a valid YAML subset.
+Each case declares inputs and literal expectations. The generator expands these
+into fixture files and expected outputs without calling the auditor's policy,
+matching, scoring or scheduling engines to manufacture answers.
+
+Program hashes are reproducible synthetic values derived as follows:
+\begin{equation}
+h=\operatorname{SHA256}(\text{name}\;|\;\text{version}\;|\;\text{variant}).
+\end{equation}
+These are fixture identities, not measurements of executable files. This is
+consistent with the rule that the tool never opens audited paths.
+
+\section{Product Identity}
+The implemented canonical product key is obtained by Unicode NFKC normalization,
+case folding, whitespace splitting and rejoining with single spaces. The matcher
+uses exact canonical keys and declared product aliases. It does not use fuzzy
+or substring matching.
+
+Advisory records are indexed by canonical product. An alias resolving to two
+different canonical products is an input error, as is a noncanonical alias chain.
+This avoids choosing one product silently when feed identity is ambiguous.
+
+\section{Version Comparison}
+\subsection{Supported Grammar}
+The parser accepts bounded ASCII version strings with an optional leading
+\code{v}, numeric release components and optional epochs using colon or
+exclamation syntax. Numeric dots, underscores and hyphens are treated as equivalent
+release separators. Trailing zero release components are normalized so that
+\code{1.2} and \code{1.2.0} compare equally.
+
+Supported suffixes include development, alpha, beta, release candidate and
+post-release forms. Missing suffix numbers default to zero. Build metadata is
+validated and ignored in ordering. Unknown textual suffixes produce a typed
+parse error instead of an arbitrary ordering.
+
+\subsection{Intentional Semantic Choices}
+The grammar is documented in assumption A19. It is not a universal package-manager
+version model. In particular, \code{1.0-1} means numeric release
+\code{1.0.1}, and build metadata does not affect ordering. These behaviors
+intentionally differ from parts of PEP 440. Comparisons against the packaging
+oracle are restricted to the shared subset~\cite{assumptions,versions-source}.
+
+\section{Affected-Range Evaluation}
+Let $v$ be the installed version and $i$ the introduced boundary. For a fixed
+version $f$, affected membership is
+\begin{equation}
+\operatorname{affected}(v)=(i\leq v)\land(v<f).
+\end{equation}
+For a last-affected version $\ell$, it is
+\begin{equation}
+\operatorname{affected}(v)=(i\leq v)\land(v\leq\ell).
+\end{equation}
+An open-ended range requires only $i\leq v$. A range cannot contain both upper
+boundary types. Invalid boundary order is reported explicitly.
+
+\begin{table}[H]
+\centering\small
+\caption{Illustrative version-boundary examples, not measured fixture rows}
+\begin{tabularx}{\linewidth}{@{}lllY@{}}
+\toprule Installed & Introduced & Fixed & Interpretation \\
+\midrule
+\code{2.4.57} & \code{2.4.0} & \code{2.4.58} & Affected; below fixed boundary. \\
+\code{2.4.58} & \code{2.4.0} & \code{2.4.58} & Not affected by this range. \\
+\code{3.1.1} & \code{3.0.0} & \code{3.1.2} & Affected in the 3.x branch. \\
+\code{1.2.0rc1} & \code{1.0} & \code{1.2.0} & Affected; prerelease precedes fix. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Matching and Proposal Construction}
+\begin{lstlisting}[caption={Conceptual pseudocode for the implemented matcher}]
+validate alias mappings and affected ranges
+index advisories by canonical product
+for installation in deterministic order:
+    resolve canonical product and candidate advisories
+    if installed version cannot be parsed:
+        emit UNKNOWN_VERSION for each candidate advisory
+        continue
+    for candidate advisory:
+        find all valid ranges containing installed version
+        if no ranges contain it: continue
+        if feed says no fix, or a containing range has no fix:
+            emit NO_FIX finding
+        else:
+            select maximum fixed boundary of containing ranges
+            emit PATCH_AVAILABLE finding
+            retain advisory for the installation's proposal
+    if patchable advisories have conflicting durations:
+        emit CONFLICTING_PATCH_DURATION; omit proposal
+    else if patchable advisories exist:
+        emit one proposal with maximum applicable fixed target
+sort findings, proposals, unknowns and errors
+\end{lstlisting}
+
+A proposal aggregates patchable advisories for the same installation. Duration is
+the agreed per-product \code{patch_min}; the reboot flag is the logical OR of the
+resolved advisories. Dependencies resolved by that same proposal are removed from
+its external dependency list. A no-fix advisory remains unresolved even if a
+different advisory on the same installation has a patch.
+
+The target is the maximum fixed boundary among applicable patchable advisories,
+as required by A22. It is not evidence of compatibility testing or actual package
+availability. The current implementation does not deploy or verify that target.
+
+\section{Stable Evidence Identity}
+The matcher encodes evidence subjects using deterministic JSON arrays to avoid
+ambiguity from embedded delimiters. Stable IDs use a truncated SHA-1 digest of
+asset, kind and subject. These compact IDs serve evidence correlation; they are
+not authentication proofs or collision-free identifiers for arbitrary-scale
+deployment. Input-bundle provenance uses SHA-256 separately.
+
+\chapter{Implementation and Operation}
+\section{Technology Stack}
+Python implements models, validation, version semantics, matching and the HTTP
+boundary. Pydantic 2 supplies strict contracts and JSON Schema export. Standard
+library modules provide argument parsing, JSON, dates, hashes and local HTTP.
+The interface is written in HTML, CSS and vanilla JavaScript. No frontend framework
+or build service is required for the current UI.
+
+\section{Local Service and API}
+The CLI exposes \code{auditor ui}. It binds to \code{127.0.0.1}, with a default
+port of 8765. The audit date is required at the CLI; the Windows launcher supplies
+the repository's reference date of 1 December 2026 unless overridden.
+
+\begin{table}[H]
+\centering\small
+\caption{Implemented HTTP routes}
+\begin{tabularx}{\linewidth}{@{}lp{0.30\linewidth}Y@{}}
+\toprule Method & Route & Behavior \\
+\midrule
+GET & \code{/} & Serve application shell. \\
+GET & \code{/styles.css}, \code{/app.js}, \code{/favicon.svg} & Serve named local assets. \\
+GET & \code{/api/data} & Return initial validated workspace payload. \\
+POST & \code{/api/match} & Validate JSON bundle and compute imported matching results. \\
+Other & Unlisted routes & Return structured 404 response. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The matching endpoint requires \code{application/json}. It rejects disallowed
+origins, validates content length and returns 422 for validation failures.
+Oversized or invalid body-length requests return 413, unsupported content types
+return 415 and disallowed origins return 403. Matching errors returned inside a
+valid result remain visible as \code{input_errors}.
+
+\section{Import and Export}
+Imports accept a complete aggregate JSON object or the six named input files
+selected together. The aggregate keys are \code{inventory}, \code{assets},
+\code{approved}, \code{advisories}, \code{checklist} and \code{schedule};
+\code{controls} is optional. The dialog can download the current input bundle as
+a starting template. Uploaded data is validated before being used to render
+results.
+
+The workspace can export JSON evidence, a findings CSV and browser print output.
+The exported workspace includes inputs, findings, proposals, unknown versions,
+input errors and implementation limits. These exports are implemented UI
+deliverables, distinct from the future complete audit-report generator.
+
+\section{Security Implementation}
+The server uses an explicit static route map rather than serving arbitrary paths.
+Responses include no-store caching, MIME-sniffing prevention, referrer restrictions,
+frame restrictions and a Content Security Policy. JavaScript renders untrusted
+values through escaping helpers. Imports never cause inventory paths to be opened.
+CSV output guards against formula prefixes when findings are opened in spreadsheets.
+
+The service is intended for a local analyst session. It has no implemented
+multi-user authentication, centralized role model or enterprise deployment layer.
+Loopback binding and request checks are documented controls for this scope.
+
+\section{Installation and Startup}
+From the project directory, the documented installation is:
+\begin{lstlisting}
+python -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev,solver]"
+\end{lstlisting}
+The development and solver extras are required for later validation and planned
+optimization work, rather than for every UI execution. In the recorded sandbox,
+some packages could not be installed; see Chapter 8.
+
+For the provided Windows launcher:
+\begin{lstlisting}
+.\start-ui.ps1
+# Optional explicit date and port:
+.\start-ui.ps1 -AsOf 2026-12-01 -Port 8765
+\end{lstlisting}
+With the package installed, the equivalent command is:
+\begin{lstlisting}
+auditor ui --as-of 2026-12-01 --data-dir tests/data --port 8765
+\end{lstlisting}
+Open \url{http://127.0.0.1:8765}. The date shown in this example is an explicit
+fixture evaluation date, not a claim about the current calendar date. Stop the
+server using Ctrl+C. The planned \code{audit}, \code{compare} and
+\code{lint-policy} subcommands are not implemented and should not be used as
+current operation instructions.
+
+\chapter{User Interface and Screenshot Documentation}
+\section{Fleet Overview}
+The overview consolidates endpoint count, reference baseline, live vulnerability
+count, inventoried installations and patch-ready installs. A baseline chart and
+attention panel lead into a compact finding table. Reference labels are essential:
+the baseline and policy values are authored expectations, whereas findings and
+proposals are computed by the matcher.
+\screenshot{01-fleet-overview.png}{Fleet overview with reference and live-result labels}{fig:overview}{Capture the desktop overview with KPI cards, endpoint chart, attention panel and initial findings.}
+
+\section{Endpoints}
+Endpoint cards show hostname, operating system, criticality, application count,
+finding count and reference baseline where available. Selecting a card opens
+endpoint details. Search helps locate a host; selecting an endpoint scopes other
+workspace tables.
+\screenshot{02-endpoints.png}{Endpoint inventory and per-asset summary}{fig:endpoints}{Open Endpoints and capture the host cards, search field and visible asset metadata.}
+
+\section{Application Control References}
+The application view shows inventory beside reference ALLOW/DENY decisions,
+reason codes and install paths. It offers decision filters and an evidence
+inspector. For imported data, programs remain unevaluated because the policy
+engine is pending. An ALLOW reference is not an enforcement event on a live host.
+\screenshot{03-application-control.png}{Application-control view showing authored policy expectations}{fig:applications}{Capture the reference disclaimer, allowed/denied filters and representative application rows.}
+
+\section{Vulnerabilities}
+The vulnerability view displays matched findings with endpoint, severity,
+installed version and remediation information. Active-exploitation and no-fix
+filters help focus review. Severity badges use UI thresholds; they are not a
+complete risk-optimization model. Unknown versions are exposed separately.
+\screenshot{04-vulnerabilities.png}{Live matched vulnerability findings and filters}{fig:vulnerabilities}{Capture the findings table with product, endpoint, severity, version and remediation columns.}
+
+\section{Evidence Inspector}
+Selecting a finding opens a drawer with finding ID, advisory, endpoint, installed
+version, fixed boundary, install path and matched range. This lets the analyst
+verify why the engine produced the result rather than relying only on a count.
+\screenshot{05-finding-evidence.png}{Finding inspector with affected-range evidence}{fig:evidence}{Open one vulnerability and capture its identifier, version, advisory and matching range.}
+
+\section{Patch Planner}
+The patch view displays maintenance-window reference information alongside
+computed proposal cards. Each proposal exposes target version, resolved advisories,
+estimated install minutes, reboot flag and dependencies. The banner states that
+capacity allocation, risk scoring and deadline enforcement are pending. Window
+capacity is displayed but not consumed by an implemented schedule.
+\screenshot{06-patch-proposals.png}{Branch-aware patch proposals with scheduling status}{fig:patches}{Capture the pending-scheduler banner, maintenance windows and proposal cards with timing and reboot details.}
+
+\section{Baseline Audit References}
+The baseline view shows the reference fleet fraction, per-endpoint breakdown and
+15 checklist definitions. Each definition includes platform applicability,
+predicate and weight. Imported datasets have no invented compliance score.
+\screenshot{07-baseline-audit.png}{Reference baseline and checklist definitions}{fig:baseline}{Capture the reference disclaimer, pooled score, endpoint breakdown and checklist rows.}
+
+\section{Reports and Evidence Export}
+The reports view describes export contents and method assumptions. JSON retains
+structured workspace evidence; CSV provides a findings table. The interface
+states that no optimized scheduling or overall compliance claim is included.
+\screenshot{08-reports-export.png}{Reports view and available evidence downloads}{fig:reports}{Capture the export buttons, included evidence summary and method assumptions.}
+
+\section{Import Workflow and Validation}
+The import dialog supports dataset selection and drag-and-drop JSON. A valid
+import changes the workspace source label to imported data and triggers fresh
+matching. Invalid input produces visible validation messages instead of a silent
+partial import. Capture a valid workflow and an intentionally malformed input
+separately.
+\screenshot{09-import-dataset.png}{JSON dataset import dialog}{fig:import}{Open Import dataset and capture the upload instructions and input-bundle download option.}
+\screenshot{10-import-validation.png}{Visible validation feedback for an invalid JSON dataset}{fig:invalid}{Import an invalid test dataset and capture the specific error without exposing private endpoint data.}
+
+\section{Responsive and Keyboard Interaction}
+The UI adapts navigation and content to narrow viewports. The repository's browser
+evidence includes 1440-pixel desktop and 390-pixel phone widths. Pressing slash
+focuses search, Escape closes dialogs, and evidence interactions are keyboard
+accessible. These checks demonstrate tested examples rather than comprehensive
+accessibility certification.
+\screenshot{11-mobile-view.png}{Responsive mobile workspace}{fig:mobile}{Use a 390-pixel-wide viewport and capture readable cards or findings with the mobile navigation control.}
+
+\section{Engine and Validation Status}
+The engine-status dialog communicates implemented matching and pending policy,
+baseline and scheduling work. It should be included in demonstrations to make
+the provenance of displayed values clear.
+\screenshot{12-engine-status.png}{Engine capability and validation status}{fig:engine}{Open View engine status and capture the implemented and pending capabilities.}
+
+\chapter{Testing, Results and Discussion}
+\section{Evidence Sources}
+This chapter combines repository validation records with a fresh execution of
+the current unit and HTTP tests. Historical records are identified explicitly.
+No new browser benchmark, performance benchmark or enterprise deployment study
+was run during preparation of this report.
+
+\section{Dataset Composition}
+The principal fixture contains 60 program rows across eight assets, with ten
+advisories and 15 checklist items. Its asset mix comprises six Windows assets
+(five clients and one server) and two Linux assets. Cases include hash approval,
+publisher approval, path rules, pinned-hash mismatch, look-alike publishers,
+unsigned software, writable locations, explicit denies, normalization tricks and
+unknown programs~\cite{spec,fixtures}.
+
+Advisory cases cover exact fixed boundaries, zero padding, prereleases, multiple
+branches, multiple advisories on one installation, an uninstalled-product negative,
+no-fix findings, dependencies and an unsupported installed version. These cases
+are controlled synthetic inputs rather than a representative sample of an
+enterprise fleet.
+
+\section{Validation Summary}
+\begin{table}[H]
+\centering\small
+\caption{Recorded validation and report-preparation checks}
+\label{tab:validation}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}p{0.22\linewidth}Y@{}}
+\toprule Check & Result & Evidence and interpretation \\
+\midrule
+Phase 1 deterministic gate & 22 tests; 0 failures/errors & Recorded in \code{VALIDATION.md}; contract and fixture checks. \\
+Phase 2 deterministic suite & 19 tests; 0 failures/errors & Recorded in \code{VALIDATION.md}; version/matching tests. \\
+Current combined unit/HTTP suite & 49 tests; 0 failures/errors & Fresh run during report preparation. Includes earlier test groups; do not add the counts together. \\
+JavaScript syntax & PASS & Prior \code{UI_VALIDATION.md} record. \\
+Chromium UI checks & 24 passed; 0 unexpected errors & Prior UI record at 1440 px and 390 px; not rerun for this report. \\
+Required Phase 2 Hypothesis gate & BLOCKED / not passed & Required packages unavailable in the recorded environment. \\
+Full audit, scheduler and performance & Not validated & Required implementations and later gates pending. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Input Contract Tests}
+The contract suite checks fixture dimensions, complete expectations, exported
+schema consistency and deterministic generation. Negative cases exercise malformed
+types, invalid hashes, duplicate rows, dangling asset/window references, invalid
+predicates and dependency problems. Hostile-text cases address NUL, bounds,
+nesting and strings intended for later escaped display.
+
+\section{Version and Matching Tests}
+The deterministic Phase 2 tests include 10,201 version-pair comparisons against
+the packaging oracle on a shared subset and 4,096 comparisons against an independent
+semantic-version tuple oracle. These are counts of compared pairs inside tests,
+not additional test-method counts. Tests also cover range boundaries, unknown
+versions, alias conflicts, invalid ranges, branch targets, no-fix behavior and
+deduplicated proposals~\cite{validation}.
+
+Exact equality between actual and authored fixture finding sets gives precision
+and recall of 1.0 on this controlled fixture. This result is restricted to the
+fixture and does not establish real-world detection accuracy. The required
+Hypothesis-generated differential suite remains an independent unmet gate.
+
+\section{Reference Matching Results}
+\begin{table}[H]
+\centering\small
+\caption{Reference fixture output summary}
+\label{tab:matching-results}
+\begin{tabularx}{\linewidth}{@{}p{0.55\linewidth}Y@{}}
+\toprule Quantity & Reference result \\
+\midrule
+Assets / installation rows & 8 / 60 \\
+Advisory records / checklist definitions & 10 / 15 \\
+Matched vulnerability findings & 10 \\
+Patch proposals & 7 \\
+Unknown-version records in authored expectations & 1: A1, P11, ADV08 \\
+Policy outcomes & Authored references; not live engine results. \\
+Baseline result & Reference $90/108=83.3\%$ after rounding. \\
+Optimized schedule & Not implemented. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Authored vulnerability-pair expectations for the principal fixture}
+\begin{tabular}{@{}lll@{}}
+\toprule Asset & Installation case & Advisory \\
+\midrule
+A1 & P01 & ADV01 \\
+A1 & P01 & ADV02 \\
+A1 & P02 & ADV03 \\
+A2 & P03 & ADV02 \\
+A3 & P05 & ADV04 \\
+A4 & P06 & ADV05 \\
+A5 & P07 & ADV06 \\
+A6 & P08 & ADV06 \\
+A8 & P10 & ADV07 \\
+A2 & P12 & ADV09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The case IDs in this table identify fixture rows. They are not the matcher's
+stable hashed finding IDs. Multiple findings can refer to one installation, which
+explains why finding count and proposal count need not match.
+
+\section{Baseline Reference Fractions}
+The principal fixture assigns unit weights, permitting hand-countable fractions.
+The live compliance evaluator has not been implemented. The UI displays these
+authored expectations only for the reference workspace.
+\begin{table}[H]
+\centering\small
+\caption{Authored per-asset baseline expectations}
+\label{tab:baseline-results}
+\begin{tabular}{@{}lrrr@{}}
+\toprule Asset & Passed weight & Applicable weight & Percentage \\
+\midrule
+A1 & 15 & 15 & 100.0\% \\
+A2 & 14 & 15 & 93.3\% \\
+A3 & 13 & 15 & 86.7\% \\
+A4 & 12 & 15 & 80.0\% \\
+A5 & 11 & 15 & 73.3\% \\
+A6 & 10 & 15 & 66.7\% \\
+A7 & 9 & 9 & 100.0\% \\
+A8 & 6 & 9 & 66.7\% \\
+\midrule
+Fleet & 90 & 108 & 83.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+The intended fleet score pools applicable weights; it does not average rounded
+endpoint percentages. Windows-only checks are excluded from the Linux denominator.
+The planned weighted formula is
+\begin{equation}
+C_a=100\frac{\sum_{j\in J_a}w_jp_{aj}}{\sum_{j\in J_a}w_j},
+\qquad
+C_{\mathrm{fleet}}=100\frac{\sum_a\sum_{j\in J_a}w_jp_{aj}}
+{\sum_a\sum_{j\in J_a}w_j},
+\end{equation}
+where $J_a$ is the applicable checklist set, $w_j$ the weight and $p_{aj}$ a
+pass indicator. Future scoring must also specify behavior for an empty applicable
+set rather than assuming the denominator is positive for every imported dataset.
+
+\section{UI and HTTP Validation}
+Repository browser checks exercise all seven views, search, filters, drawers,
+successful and invalid imports, hostile signer strings, prevention of injected
+script execution, JSON download and mobile navigation. HTTP tests cover matching
+counts, validation errors, request bounds, security headers, cross-origin
+rejection and arbitrary-route rejection~\cite{ui-validation}.
+
+The fresh test run used the bundled Python with \code{src} on
+\code{PYTHONPATH} and executed:
+\begin{lstlisting}
+python -m unittest discover -s tests/unit -p "test_*.py"
+# Result: Ran 49 tests; OK (0 failures, 0 errors).
+\end{lstlisting}
+The test total includes the 22 Phase 1 and 19 Phase 2 tests plus eight UI/HTTP
+tests. Passing this command does not run the unavailable Hypothesis, typing,
+linting, coverage or optimization gates.
+
+\section{Discussion}
+The implemented system demonstrates that a small pure core can support an
+inspectable local workflow. Exact canonical product identity and explicit version
+semantics make matching decisions reproducible. Proposal aggregation avoids
+confusing advisory counts with installation work. The strict separation between
+reference policy/baseline values and computed findings is central to interpreting
+the dashboard correctly.
+
+The evidence supports functionality on the authored fixture and tested interactions.
+It does not support claims of production readiness, universal version compatibility,
+completed risk-optimal scheduling or measured superiority to commercial tools.
+
+\chapter{Limitations and Engineering Considerations}
+\section{Implementation Limits}
+\begin{enumerate}
+\item Application-control decisions and configuration compliance are fixture
+references; live engines are pending.
+\item Patch proposals are not allocated to windows and do not enforce dependency
+order, capacity, reboot budgets or remediation deadlines.
+\item The full audit CLI, report generator, policy linter and comparative harness
+have not been implemented.
+\item The current version grammar deliberately supports a documented subset;
+unsupported vendor formats remain unresolved.
+\item Product aliases and advisory accuracy depend on supplied feed quality.
+\item Signatures are asserted, not verified. Writable-folder heuristics belong
+to a future stage and would not replace actual ACL evidence.
+\end{enumerate}
+
+\section{Validation Limits}
+The mandatory property-test gate is not green. The recorded environment lacked
+pytest, Hypothesis, mypy, Ruff, pytest-cov and OR-Tools after package installation
+was blocked. Deterministic tests are useful evidence but are not a substitute for
+the required generated properties, static analysis or coverage checks.
+
+The specification proposes a performance case with 5,000 programs, 200 assets and
+500 advisories completing a full audit in under ten seconds, with a bounded
+solver time. This target has not been measured. No scalability, concurrency,
+memory or production reliability result should be inferred from the small fixture.
+
+\section{Operational Considerations}
+The interface is local and uses the standard library HTTP server. It is suited to
+the demonstrated single-workspace workflow. Enterprise use would need an explicit
+deployment design, trusted inventory collection, feed provenance management,
+access control and operational monitoring. These are future engineering decisions,
+not capabilities supplied by the current dashboard.
+
+Reference data should remain visibly identified in demonstrations and exports.
+Screenshots should show the dataset source and audit date so results can be
+reproduced. Sensitive hostnames, paths or software data should be replaced with
+the synthetic fixture when preparing a public academic submission.
+
+\chapter{Conclusion and Future Scope}
+\section{Conclusion}
+Endpoint Compliance Auditor currently provides a validated input layer, a
+deterministic version-comparison and vulnerability-matching core, branch-aware
+patch proposals and a local browser workspace. The reference dataset and tests
+give concrete evidence for input handling, range semantics, proposal aggregation
+and UI behavior. The combined current unit and HTTP suite passed 49 tests during
+report preparation.
+
+The work establishes an inspectable foundation for a broader endpoint compliance
+tool. Its present contribution is reliable evidence organization and matching on
+documented semantics. Full application-policy evaluation, live compliance scoring
+and optimized remediation remain the next development stages.
+
+\section{Prioritized Future Work}
+\begin{enumerate}
+\item Complete the required Phase 2 Hypothesis gate and install the documented
+development dependencies before advancing the gated core work.
+\item Implement path normalization, writable-location classification, policy
+precedence and linting; validate all authored decisions and hostile-path cases.
+\item Add configurable risk scoring, a DP scheduling oracle, brute-force small
+instance checks and a multi-window CP-SAT scheduler.
+\item Implement checklist evaluation, pooled compliance, remediation buckets and
+complete JSON/Markdown/HTML reporting with evidence traceability.
+\item Add end-to-end determinism checks, meaningful comparative modes and measured
+performance against the specification's target workload.
+\item Implement compensating-control estimates and two-audit trend analysis as
+separately labeled stretch functionality.
+\end{enumerate}
+
+\section{Planned Scheduler Formulation}
+This section describes future design, not an implemented result. Let $x_{iw}$ be
+binary and indicate whether action $i$ is assigned to window $w$. Let $v_i$ be the
+risk-reduction value, $d_i$ the patch duration and $y_{aw}$ indicate a reboot for
+asset $a$ in window $w$. A basic objective is
+\begin{equation}
+\max\sum_i\sum_w v_i x_{iw}.
+\end{equation}
+Actions may be selected at most once:
+\begin{equation}
+\sum_w x_{iw}\leq 1\quad\text{for each action }i.
+\end{equation}
+For capacity $C_w$ and reboot cost $r_a$,
+\begin{equation}
+\sum_i d_i x_{iw}+\sum_a r_a y_{aw}\leq C_w.
+\end{equation}
+For each reboot-requiring action on asset $a$, impose $x_{iw}\leq y_{aw}$.
+Ineligible asset-window assignments must be fixed to zero. Dependency and deadline
+constraints must be added explicitly, and risk values must avoid double-counting
+resolved findings. Solver status and any optimality gap must be reported.
+
+The repository contains an independently authored counterexample with capacity
+10: S1 has duration 6 and value 12, while S2 and S3 each have duration 5 and value
+9. Greedy selection chooses S1 with value 12, whereas S2+S3 yields value 18, a
+50\% increase. This is a hand-designed scheduler test expectation. It is not a
+measured performance gain from a completed scheduler~\cite{assumptions}.
+
+\appendix
+\chapter{Screenshot Files and Replacement Guide}
+Twelve actual UI captures are supplied in the \code{screenshots/} folder and are
+inserted automatically by the existing figure commands. They were captured from
+a temporary local instance of the inspected project using the reference dataset
+and audit date 1 December 2026. The capture manifest records the browser,
+viewport sizes, dataset counts and capture timestamp. The validation-error
+capture uses an intentionally invalid SHA-256 in a copy of the input bundle;
+the source fixture was not changed.
+
+To replace a screenshot, save a new capture in
+the \code{screenshots/} folder using the names in Table~\ref{tab:screenshots};
+the existing \code{\screenshot} command detects each file automatically. Missing
+image files fall back to labeled placeholders.
+Use PNG screenshots with readable text and retain the labels that distinguish
+reference data from live matching output. Replace the filename extension in the
+corresponding command if using JPEG or PDF instead.
+
+\begin{longtable}{@{}p{0.49\linewidth}p{0.43\linewidth}@{}}
+\caption{Screenshot files expected by the report}\label{tab:screenshots}\\
+\toprule Filename & Capture \\
+\midrule\endfirsthead
+\toprule Filename & Capture \\
+\midrule\endhead
+\code{01-fleet-overview.png} & Desktop fleet overview. \\
+\code{02-endpoints.png} & Endpoint inventory cards. \\
+\code{03-application-control.png} & Reference policy table and disclaimer. \\
+\code{04-vulnerabilities.png} & Live findings table and filters. \\
+\code{05-finding-evidence.png} & Open vulnerability evidence drawer. \\
+\code{06-patch-proposals.png} & Proposal cards and pending scheduler label. \\
+\code{07-baseline-audit.png} & Reference baseline and checklist. \\
+\code{08-reports-export.png} & Reports and evidence download controls. \\
+\code{09-import-dataset.png} & Dataset import dialog. \\
+\code{10-import-validation.png} & Visible malformed-input error. \\
+\code{11-mobile-view.png} & Narrow-screen responsive workspace. \\
+\code{12-engine-status.png} & Capability and validation status dialog. \\
+\bottomrule
+\end{longtable}
+
+\chapter{Reproduction and Report Build}
+\section{Repository Validation Commands}
+The documented core gate commands are:
+\begin{lstlisting}
+python tests/data/gen_fixtures.py
+python tools/phase1_gate.py
+python tools/phase2_gate.py
+\end{lstlisting}
+These commands generate or update fixture and validation artifacts. Run them in
+the project directory with the appropriate dependencies installed. Phase 2 must
+not be treated as passed when required property-test packages are missing.
+For UI browser checks, start the server and use the repository's documented
+\code{tools/ui_check.py} workflow with Node, Playwright and Chromium available.
+
+\section{Building This Report}
+Upload the entire report folder to Overleaf and select \code{main.tex}, using
+pdfLaTeX. Alternatively, from this folder run:
+\begin{lstlisting}
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+\end{lstlisting}
+A further pass may be needed if pagination changes after inserting screenshots.
+The supplied \code{cover.pdf} must remain beside the main source. Only its first
+page is included; the old contents and introduction are excluded. The fresh
+contents, figure list and table list are generated from this report.
+
+\section{Cover and Submission Details}
+The supplied cover is reproduced verbatim because it was provided as the cover
+artifact. Its original title, course, names and date are not evidence about this
+project. The supplied first page currently identifies ToxiFeed and an NLP course.
+Before final submission, replace \code{cover.pdf} with the correct project cover
+if those details do not apply. No changes to the inclusion command are necessary.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{spec} Endpoint Compliance Auditor repository.
+\emph{Product Specification, Module Specifications and Phase Gates}.
+Local source: \code{plan.txt}.
+\bibitem{readme} Endpoint Compliance Auditor repository.
+\emph{Quickstart and Core Implementation Status}.
+Local source: \code{README.md}.
+\bibitem{assumptions} Endpoint Compliance Auditor repository.
+\emph{Authoritative Assumptions A1--A23}.
+Local source: \code{ASSUMPTIONS.md}.
+\bibitem{validation} Endpoint Compliance Auditor repository.
+\emph{Phase 1 and Phase 2 Validation Evidence}.
+Local source: \code{VALIDATION.md}.
+\bibitem{ui-validation} Endpoint Compliance Auditor repository.
+\emph{Local UI Validation and Scope}.
+Local source: \code{UI_VALIDATION.md}.
+\bibitem{models-source} Endpoint Compliance Auditor repository.
+\emph{Strict Input Contracts and Exported Schemas}.
+Local sources: \code{src/auditor/models.py} and \code{schemas/}.
+\bibitem{versions-source} Endpoint Compliance Auditor repository.
+\emph{Version Parsing, Ordering and Range Membership}.
+Local source: \code{src/auditor/versions.py}.
+\bibitem{matcher-source} Endpoint Compliance Auditor repository.
+\emph{Indexed Product Matching and Branch-Aware Patch Proposals}.
+Local source: \code{src/auditor/vulnmatch.py}.
+\bibitem{ui-source} Endpoint Compliance Auditor repository.
+\emph{Local Service and Browser Workspace Implementation}.
+Local sources: \code{src/auditor/cli.py} and \code{src/auditor/web/}.
+\bibitem{fixtures} Endpoint Compliance Auditor repository.
+\emph{Independently Authored Cases, Generated Fixtures and Expected Results}.
+Local sources: \code{tests/data/cases.yaml}, \code{tests/data/gen_fixtures.py}
+and \code{tests/data/expected/}.
+\end{thebibliography}
+\end{document}

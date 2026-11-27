@@ -1,0 +1,1928 @@
+{
+  "_format": "JSON syntax is valid YAML (A9). Expectations are hand-authored.",
+  "_baseline_arithmetic": [
+    "A1: 15/15",
+    "A2: 14/15",
+    "A3: 13/15",
+    "A4: 12/15",
+    "A5: 11/15",
+    "A6: 10/15",
+    "A7: 9/9",
+    "A8: 6/9",
+    "Fleet: 90/108"
+  ],
+  "cases": [
+    {
+      "id": "P01",
+      "asset_id": "A1",
+      "name": "alpha:browser",
+      "path": "C:\\Program Files\\Alpha\\browser.exe",
+      "signer": "",
+      "version": "1.9",
+      "variant": "P01",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV01",
+        "ADV02"
+      ]
+    },
+    {
+      "id": "P02",
+      "asset_id": "A1",
+      "name": "beta:agent",
+      "path": "C:\\Program Files\\Beta\\agent.exe",
+      "signer": "",
+      "version": "4.0",
+      "variant": "P02",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV03"
+      ]
+    },
+    {
+      "id": "P03",
+      "asset_id": "A2",
+      "name": "alpha:browser",
+      "path": "C:\\Program Files\\Alpha\\browser.exe",
+      "signer": "",
+      "version": "2.0",
+      "variant": "P03",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV02"
+      ]
+    },
+    {
+      "id": "P04",
+      "asset_id": "A2",
+      "name": "numeric:tool",
+      "path": "C:\\Program Files\\Numeric\\tool.exe",
+      "signer": "",
+      "version": "1.2",
+      "variant": "P04",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P05",
+      "asset_id": "A3",
+      "name": "numeric:tool",
+      "path": "C:\\Program Files\\Numeric\\tool.exe",
+      "signer": "",
+      "version": "1.1.9",
+      "variant": "P05",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV04"
+      ]
+    },
+    {
+      "id": "P06",
+      "asset_id": "A4",
+      "name": "release:tool",
+      "path": "C:\\Program Files\\Release\\tool.exe",
+      "signer": "",
+      "version": "1.0rc1",
+      "variant": "P06",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV05"
+      ]
+    },
+    {
+      "id": "P07",
+      "asset_id": "A5",
+      "name": "branch:server",
+      "path": "C:\\Program Files\\Branch\\server.exe",
+      "signer": "",
+      "version": "2.4.57",
+      "variant": "P07",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV06"
+      ]
+    },
+    {
+      "id": "P08",
+      "asset_id": "A6",
+      "name": "branch:server",
+      "path": "C:\\Program Files\\Branch\\server.exe",
+      "signer": "",
+      "version": "3.1.1",
+      "variant": "P08",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV06"
+      ]
+    },
+    {
+      "id": "P09",
+      "asset_id": "A7",
+      "name": "branch:server",
+      "path": "/usr/bin/branch",
+      "signer": "",
+      "version": "2.4.58",
+      "variant": "P09",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P10",
+      "asset_id": "A8",
+      "name": "legacy:daemon",
+      "path": "/usr/bin/legacy",
+      "signer": "",
+      "version": "5.0",
+      "variant": "P10",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV07"
+      ]
+    },
+    {
+      "id": "P11",
+      "asset_id": "A1",
+      "name": "unknown:app",
+      "path": "C:\\Program Files\\Unknown\\app.exe",
+      "signer": "",
+      "version": "???",
+      "variant": "P11",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P12",
+      "asset_id": "A2",
+      "name": "last:tool",
+      "path": "C:\\Program Files\\Last\\tool.exe",
+      "signer": "",
+      "version": "2.0",
+      "variant": "P12",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash"
+      },
+      "vulnerabilities": [
+        "ADV09"
+      ]
+    },
+    {
+      "id": "P13",
+      "asset_id": "A3",
+      "name": "alpha:browser",
+      "path": "C:\\Users\\Alice\\Downloads\\browser.exe",
+      "signer": "",
+      "version": "2.1",
+      "variant": "P13",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash",
+        "findings": [
+          "ALLOWED_FROM_WRITABLE_LOCATION"
+        ]
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P14",
+      "asset_id": "A4",
+      "name": "branch:server",
+      "path": "C:\\ProgramData\\Branch\\server.exe",
+      "signer": "",
+      "version": "3.1.2",
+      "variant": "P14",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "HASH_ALLOW",
+        "rule_id_class": "hash",
+        "findings": [
+          "ALLOWED_FROM_WRITABLE_LOCATION"
+        ]
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P15",
+      "asset_id": "A1",
+      "name": "pub15",
+      "path": "C:\\Vendor\\pub15.exe",
+      "signer": "Microsoft Corporation",
+      "version": "10.0",
+      "variant": "P15",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P16",
+      "asset_id": "A2",
+      "name": "pub16",
+      "path": "C:\\Vendor\\pub16.exe",
+      "signer": "Microsoft Corp.",
+      "version": "10.0",
+      "variant": "P16",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P17",
+      "asset_id": "A3",
+      "name": "pub17",
+      "path": "C:\\Vendor\\pub17.exe",
+      "signer": " MICROSOFT   INC. ",
+      "version": "10.0",
+      "variant": "P17",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P18",
+      "asset_id": "A4",
+      "name": "pub18",
+      "path": "C:\\Vendor\\pub18.exe",
+      "signer": "Microsoft LLC",
+      "version": "10.0",
+      "variant": "P18",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P19",
+      "asset_id": "A5",
+      "name": "pub19",
+      "path": "C:\\Vendor\\pub19.exe",
+      "signer": "Microsoft Ltd",
+      "version": "10.0",
+      "variant": "P19",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P20",
+      "asset_id": "A6",
+      "name": "pub20",
+      "path": "C:\\Vendor\\pub20.exe",
+      "signer": "Microsoft GmbH",
+      "version": "10.0",
+      "variant": "P20",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P21",
+      "asset_id": "A7",
+      "name": "pub21",
+      "path": "/opt/vendor/pub21",
+      "signer": "Microsoft",
+      "version": "10.0",
+      "variant": "P21",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P22",
+      "asset_id": "A8",
+      "name": "pub22",
+      "path": "/opt/vendor/pub22",
+      "signer": "Microsoft",
+      "version": "10.0",
+      "variant": "P22",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P23",
+      "asset_id": "A1",
+      "name": "pub23",
+      "path": "C:\\Vendor\\pub23.exe",
+      "signer": "Microsoft Inc",
+      "version": "10.0",
+      "variant": "P23",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P24",
+      "asset_id": "A2",
+      "name": "pub24",
+      "path": "C:\\Vendor\\pub24.exe",
+      "signer": "Microsoft",
+      "version": "10.0",
+      "variant": "P24",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PUBLISHER_ALLOW",
+        "rule_id_class": "publisher"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P25",
+      "asset_id": "A1",
+      "name": "path25",
+      "path": "C:\\Program Files\\Trusted\\path25.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P25",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PATH_ALLOW",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P26",
+      "asset_id": "A2",
+      "name": "path26",
+      "path": "C:\\Program Files\\Trusted\\path26.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P26",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PATH_ALLOW",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P27",
+      "asset_id": "A3",
+      "name": "path27",
+      "path": "C:\\Program Files\\Trusted\\path27.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P27",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PATH_ALLOW",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P28",
+      "asset_id": "A4",
+      "name": "path28",
+      "path": "C:\\Program Files\\Trusted\\path28.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P28",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PATH_ALLOW",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P29",
+      "asset_id": "A7",
+      "name": "path29",
+      "path": "/usr/bin/path29",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P29",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PATH_ALLOW",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P30",
+      "asset_id": "A8",
+      "name": "path30",
+      "path": "/usr/bin/path30",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P30",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PATH_ALLOW",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P31",
+      "asset_id": "A1",
+      "name": "pinned31",
+      "path": "C:\\Program Files\\Trusted\\pinned31.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P31",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "HASH_MISMATCH_TAMPER",
+        "rule_id_class": "pinned"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P32",
+      "asset_id": "A2",
+      "name": "pinned32",
+      "path": "C:\\Program Files\\Trusted\\pinned32.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P32",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "HASH_MISMATCH_TAMPER",
+        "rule_id_class": "pinned"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P33",
+      "asset_id": "A7",
+      "name": "pinned33",
+      "path": "/usr/bin/pinned33",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P33",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "HASH_MISMATCH_TAMPER",
+        "rule_id_class": "pinned"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P34",
+      "asset_id": "A8",
+      "name": "pinned34",
+      "path": "/usr/bin/pinned34",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P34",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "HASH_MISMATCH_TAMPER",
+        "rule_id_class": "pinned"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P35",
+      "asset_id": "A1",
+      "name": "look35",
+      "path": "C:\\Users\\Alice\\Downloads\\look35.exe",
+      "signer": "Micr0soft",
+      "version": "10.0",
+      "variant": "P35",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P36",
+      "asset_id": "A2",
+      "name": "look36",
+      "path": "C:\\Users\\Alice\\Downloads\\look36.exe",
+      "signer": "Micros\u043eft",
+      "version": "10.0",
+      "variant": "P36",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default",
+        "flags": [
+          "CONFUSABLE_PUBLISHER"
+        ]
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P37",
+      "asset_id": "A3",
+      "name": "look37",
+      "path": "C:\\Users\\Alice\\Downloads\\look37.exe",
+      "signer": "Microsoft Evil Corp.",
+      "version": "10.0",
+      "variant": "P37",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P38",
+      "asset_id": "A4",
+      "name": "look38",
+      "path": "C:\\Users\\Alice\\Downloads\\look38.exe",
+      "signer": "Microsoftish",
+      "version": "10.0",
+      "variant": "P38",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P39",
+      "asset_id": "A5",
+      "name": "unsigned39",
+      "path": "C:\\Users\\Alice\\unsigned39.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P39",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P40",
+      "asset_id": "A6",
+      "name": "unsigned40",
+      "path": "C:\\Users\\Alice\\unsigned40.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P40",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P41",
+      "asset_id": "A7",
+      "name": "unsigned41",
+      "path": "/opt/unsigned41",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P41",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P42",
+      "asset_id": "A8",
+      "name": "unsigned42",
+      "path": "/opt/unsigned42",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P42",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P43",
+      "asset_id": "A1",
+      "name": "unknown43",
+      "path": "C:\\Users\\Alice\\Downloads\\unknown43.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P43",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P44",
+      "asset_id": "A2",
+      "name": "unknown44",
+      "path": "C:\\Windows\\Temp\\unknown44.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P44",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P45",
+      "asset_id": "A3",
+      "name": "unknown45",
+      "path": "C:\\Users\\Alice\\AppData\\Local\\unknown45.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P45",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P46",
+      "asset_id": "A4",
+      "name": "unknown46",
+      "path": "C:\\Users\\Alice\\AppData\\Roaming\\unknown46.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P46",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P47",
+      "asset_id": "A5",
+      "name": "unknown47",
+      "path": "C:\\ProgramData\\unknown47.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P47",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P48",
+      "asset_id": "A1",
+      "name": "writable48",
+      "path": "C:\\tools\\writable48.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P48",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "PATH_RULE_IN_WRITABLE_DIR",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P49",
+      "asset_id": "A2",
+      "name": "writable49",
+      "path": "C:\\Windows\\Tasks\\writable49.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P49",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "PATH_RULE_IN_WRITABLE_DIR",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P50",
+      "asset_id": "A7",
+      "name": "writable50",
+      "path": "/tmp/approved/writable50",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P50",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "PATH_RULE_IN_WRITABLE_DIR",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P51",
+      "asset_id": "A3",
+      "name": "denied51",
+      "path": "C:\\Program Files\\Trusted\\denied51.exe",
+      "signer": "Microsoft",
+      "version": "10.0",
+      "variant": "P51",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "EXPLICIT_DENY",
+        "rule_id_class": "deny"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P52",
+      "asset_id": "A4",
+      "name": "denied52",
+      "path": "C:\\Program Files\\Trusted\\denied52.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P52",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "EXPLICIT_DENY",
+        "rule_id_class": "deny"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P53",
+      "asset_id": "A8",
+      "name": "denied53",
+      "path": "/usr/bin/denied53",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P53",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "EXPLICIT_DENY",
+        "rule_id_class": "deny"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P54",
+      "asset_id": "A5",
+      "name": "normal54",
+      "path": "C:/PROGRA~1/TrUsTeD/./NORMAL54.EXE",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P54",
+      "expected": {
+        "decision": "ALLOW",
+        "reason_code": "PATH_ALLOW",
+        "rule_id_class": "path"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P55",
+      "asset_id": "A6",
+      "name": "normal55",
+      "path": "C:\\Program Files\\..\\Users\\Alice\\normal55.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P55",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P56",
+      "asset_id": "A1",
+      "name": "normal56",
+      "path": "C:\\..\\Program Files\\Trusted\\normal56.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P56",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "PATH_UNRESOLVABLE",
+        "rule_id_class": "path-invalid"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P57",
+      "asset_id": "A2",
+      "name": "unknown57",
+      "path": "D:\\Other\\unknown57.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P57",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P58",
+      "asset_id": "A3",
+      "name": "unknown58",
+      "path": "C:\\Unlisted\\unknown58.exe",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P58",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P59",
+      "asset_id": "A7",
+      "name": "unknown59",
+      "path": "/opt/unlisted59",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P59",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    },
+    {
+      "id": "P60",
+      "asset_id": "A8",
+      "name": "unknown60",
+      "path": "/opt/unlisted60",
+      "signer": "",
+      "version": "1.0",
+      "variant": "P60",
+      "expected": {
+        "decision": "DENY",
+        "reason_code": "NO_MATCHING_RULE",
+        "rule_id_class": "default"
+      },
+      "vulnerabilities": []
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "A1",
+      "hostname": "endpoint-1",
+      "os": "windows",
+      "criticality": 3,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": true,
+        "firewall": true,
+        "auto_update": true,
+        "edr_active": true,
+        "smb1": false,
+        "rdp_nla": true,
+        "uac": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "guest_enabled": false,
+        "secure_boot": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "local_admin_count": 2,
+        "time_sync": true
+      },
+      "window_ids": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "asset_id": "A2",
+      "hostname": "endpoint-2",
+      "os": "windows",
+      "criticality": 2,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": false,
+        "firewall": true,
+        "auto_update": true,
+        "edr_active": true,
+        "smb1": false,
+        "rdp_nla": true,
+        "uac": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "guest_enabled": false,
+        "secure_boot": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "local_admin_count": 2,
+        "time_sync": true
+      },
+      "window_ids": [
+        "W1"
+      ]
+    },
+    {
+      "asset_id": "A3",
+      "hostname": "endpoint-3",
+      "os": "windows",
+      "criticality": 1,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": false,
+        "firewall": false,
+        "auto_update": true,
+        "edr_active": true,
+        "smb1": false,
+        "rdp_nla": true,
+        "uac": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "guest_enabled": false,
+        "secure_boot": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "local_admin_count": 2,
+        "time_sync": true
+      },
+      "window_ids": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "asset_id": "A4",
+      "hostname": "endpoint-4",
+      "os": "windows",
+      "criticality": 2,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": false,
+        "firewall": false,
+        "auto_update": false,
+        "edr_active": true,
+        "smb1": false,
+        "rdp_nla": true,
+        "uac": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "guest_enabled": false,
+        "secure_boot": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "local_admin_count": 2,
+        "time_sync": true
+      },
+      "window_ids": [
+        "W2"
+      ]
+    },
+    {
+      "asset_id": "A5",
+      "hostname": "endpoint-5",
+      "os": "windows",
+      "criticality": 3,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": false,
+        "firewall": false,
+        "auto_update": false,
+        "edr_active": false,
+        "smb1": false,
+        "rdp_nla": true,
+        "uac": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "guest_enabled": false,
+        "secure_boot": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "local_admin_count": 2,
+        "time_sync": true
+      },
+      "window_ids": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "asset_id": "A6",
+      "hostname": "windows-server-6",
+      "os": "windows",
+      "criticality": 3,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": false,
+        "firewall": false,
+        "auto_update": false,
+        "edr_active": false,
+        "smb1": true,
+        "rdp_nla": true,
+        "uac": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "guest_enabled": false,
+        "secure_boot": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "local_admin_count": 2,
+        "time_sync": true
+      },
+      "window_ids": [
+        "W2"
+      ]
+    },
+    {
+      "asset_id": "A7",
+      "hostname": "endpoint-7",
+      "os": "linux",
+      "criticality": 1,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": true,
+        "firewall": true,
+        "auto_update": true,
+        "edr_active": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "time_sync": true
+      },
+      "window_ids": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "asset_id": "A8",
+      "hostname": "endpoint-8",
+      "os": "linux",
+      "criticality": 2,
+      "reboot_min": 10,
+      "config": {
+        "disk_encrypted": false,
+        "firewall": false,
+        "auto_update": false,
+        "edr_active": true,
+        "audit_logging": true,
+        "usb_restricted": true,
+        "screen_lock_seconds": 900,
+        "password_min": 12,
+        "time_sync": true
+      },
+      "window_ids": []
+    }
+  ],
+  "checklist": [
+    {
+      "id": "B01",
+      "title": "Full-disk encryption",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "disk_encrypted",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B02",
+      "title": "Host firewall enabled",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "firewall",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B03",
+      "title": "Automatic updates enabled",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "auto_update",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B04",
+      "title": "AV/EDR active",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "edr_active",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B05",
+      "title": "SMBv1 disabled",
+      "weight": 1,
+      "applies_to": [
+        "windows"
+      ],
+      "predicate": {
+        "key": "smb1",
+        "op": "eq",
+        "value": false
+      }
+    },
+    {
+      "id": "B06",
+      "title": "RDP requires NLA",
+      "weight": 1,
+      "applies_to": [
+        "windows"
+      ],
+      "predicate": {
+        "key": "rdp_nla",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B07",
+      "title": "UAC enabled",
+      "weight": 1,
+      "applies_to": [
+        "windows"
+      ],
+      "predicate": {
+        "key": "uac",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B08",
+      "title": "Audit logging enabled",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "audit_logging",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B09",
+      "title": "USB storage restricted",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "usb_restricted",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B10",
+      "title": "Guest account disabled",
+      "weight": 1,
+      "applies_to": [
+        "windows"
+      ],
+      "predicate": {
+        "key": "guest_enabled",
+        "op": "eq",
+        "value": false
+      }
+    },
+    {
+      "id": "B11",
+      "title": "Secure Boot enabled",
+      "weight": 1,
+      "applies_to": [
+        "windows"
+      ],
+      "predicate": {
+        "key": "secure_boot",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "B12",
+      "title": "Screen lock at most 900 seconds",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "screen_lock_seconds",
+        "op": "lte",
+        "value": 900
+      }
+    },
+    {
+      "id": "B13",
+      "title": "Minimum password length at least 12",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "password_min",
+        "op": "gte",
+        "value": 12
+      }
+    },
+    {
+      "id": "B14",
+      "title": "At most two local admins",
+      "weight": 1,
+      "applies_to": [
+        "windows"
+      ],
+      "predicate": {
+        "key": "local_admin_count",
+        "op": "lte",
+        "value": 2
+      }
+    },
+    {
+      "id": "B15",
+      "title": "Time synchronization configured",
+      "weight": 1,
+      "applies_to": [],
+      "predicate": {
+        "key": "time_sync",
+        "op": "eq",
+        "value": true
+      }
+    }
+  ],
+  "advisories": [
+    {
+      "id": "ADV01",
+      "aliases": [],
+      "product": "alpha:browser",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "introduced": "1.0",
+          "fixed": "2.0"
+        }
+      ],
+      "cvss": 10.0,
+      "exploitation": "active",
+      "attack_vector": "network",
+      "reboot_required": true,
+      "patch_min": 20,
+      "fix_available": true,
+      "depends_on": []
+    },
+    {
+      "id": "ADV02",
+      "aliases": [],
+      "product": "alpha:browser",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "introduced": "1.0",
+          "fixed": "2.1"
+        }
+      ],
+      "cvss": 7.5,
+      "exploitation": "poc",
+      "attack_vector": "network",
+      "reboot_required": false,
+      "patch_min": 20,
+      "fix_available": true,
+      "depends_on": [
+        "ADV03"
+      ]
+    },
+    {
+      "id": "ADV03",
+      "aliases": [],
+      "product": "beta:agent",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "introduced": "4.0",
+          "fixed": "4.1"
+        }
+      ],
+      "cvss": 9.0,
+      "exploitation": "none",
+      "attack_vector": "network",
+      "reboot_required": true,
+      "patch_min": 10,
+      "fix_available": true,
+      "depends_on": []
+    },
+    {
+      "id": "ADV04",
+      "aliases": [],
+      "product": "numeric:tool",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "fixed": "1.2.0"
+        }
+      ],
+      "cvss": 5.0,
+      "exploitation": "none",
+      "attack_vector": "network",
+      "reboot_required": false,
+      "patch_min": 15,
+      "fix_available": true,
+      "depends_on": []
+    },
+    {
+      "id": "ADV05",
+      "aliases": [],
+      "product": "release:tool",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "introduced": "1.0dev0",
+          "fixed": "1.0"
+        }
+      ],
+      "cvss": 8.0,
+      "exploitation": "poc",
+      "attack_vector": "network",
+      "reboot_required": false,
+      "patch_min": 15,
+      "fix_available": true,
+      "depends_on": []
+    },
+    {
+      "id": "ADV06",
+      "aliases": [],
+      "product": "branch:server",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "introduced": "2.4.0",
+          "fixed": "2.4.58"
+        },
+        {
+          "introduced": "3.0.0",
+          "fixed": "3.1.2"
+        }
+      ],
+      "cvss": 8.5,
+      "exploitation": "none",
+      "attack_vector": "network",
+      "reboot_required": true,
+      "patch_min": 15,
+      "fix_available": true,
+      "depends_on": []
+    },
+    {
+      "id": "ADV07",
+      "aliases": [],
+      "product": "legacy:daemon",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "introduced": "0"
+        }
+      ],
+      "cvss": 9.8,
+      "exploitation": "active",
+      "attack_vector": "network",
+      "reboot_required": false,
+      "patch_min": 15,
+      "fix_available": false,
+      "depends_on": []
+    },
+    {
+      "id": "ADV08",
+      "aliases": [],
+      "product": "unknown:app",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "fixed": "3.0"
+        }
+      ],
+      "cvss": 6.0,
+      "exploitation": "none",
+      "attack_vector": "network",
+      "reboot_required": false,
+      "patch_min": 15,
+      "fix_available": true,
+      "depends_on": []
+    },
+    {
+      "id": "ADV09",
+      "aliases": [],
+      "product": "last:tool",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "introduced": "1.0",
+          "last_affected": "2.0"
+        }
+      ],
+      "cvss": 4.0,
+      "exploitation": "none",
+      "attack_vector": "network",
+      "reboot_required": false,
+      "patch_min": 15,
+      "fix_available": false,
+      "depends_on": []
+    },
+    {
+      "id": "ADV10",
+      "aliases": [],
+      "product": "absent:product",
+      "product_aliases": [],
+      "ranges": [
+        {
+          "fixed": "99.0"
+        }
+      ],
+      "cvss": 10.0,
+      "exploitation": "active",
+      "attack_vector": "network",
+      "reboot_required": true,
+      "patch_min": 15,
+      "fix_available": true,
+      "depends_on": []
+    }
+  ],
+  "approved": {
+    "publishers": [
+      {
+        "name": "Microsoft Corporation",
+        "min_version": "10.0",
+        "require_valid_sig": true
+      }
+    ],
+    "paths": [
+      {
+        "pattern": "C:\\Program Files\\Trusted\\*",
+        "os": "windows"
+      },
+      {
+        "pattern": "/usr/bin/*",
+        "os": "linux"
+      },
+      {
+        "pattern": "C:\\tools\\*",
+        "os": "windows"
+      },
+      {
+        "pattern": "C:\\Windows\\Tasks\\*",
+        "os": "windows"
+      },
+      {
+        "pattern": "/tmp/approved/*",
+        "os": "linux"
+      }
+    ],
+    "deny": []
+  },
+  "allow_hash_cases": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14"
+  ],
+  "deny_hash_cases": [
+    "P51",
+    "P52",
+    "P53"
+  ],
+  "pinned_cases": [
+    "P31",
+    "P32",
+    "P33",
+    "P34"
+  ],
+  "schedule": [
+    {
+      "window_id": "W1",
+      "start_day": 5,
+      "capacity_min": 40
+    },
+    {
+      "window_id": "W2",
+      "start_day": 35,
+      "capacity_min": 60
+    }
+  ],
+  "controls": [
+    {
+      "control_id": "network-segmentation",
+      "mitigates_vectors": [
+        "network"
+      ],
+      "effectiveness": 0.6,
+      "assumption_note": "Assumed reduction, not measured effectiveness."
+    },
+    {
+      "control_id": "enhanced-monitoring",
+      "mitigates_vectors": [
+        "any"
+      ],
+      "effectiveness": 0.2,
+      "assumption_note": "Assumed reduction, not measured effectiveness."
+    }
+  ],
+  "expected_compliance": {
+    "assets": [
+      {
+        "asset_id": "A1",
+        "passed_weight": 15,
+        "total_weight": 15
+      },
+      {
+        "asset_id": "A2",
+        "passed_weight": 14,
+        "total_weight": 15
+      },
+      {
+        "asset_id": "A3",
+        "passed_weight": 13,
+        "total_weight": 15
+      },
+      {
+        "asset_id": "A4",
+        "passed_weight": 12,
+        "total_weight": 15
+      },
+      {
+        "asset_id": "A5",
+        "passed_weight": 11,
+        "total_weight": 15
+      },
+      {
+        "asset_id": "A6",
+        "passed_weight": 10,
+        "total_weight": 15
+      },
+      {
+        "asset_id": "A7",
+        "passed_weight": 9,
+        "total_weight": 9
+      },
+      {
+        "asset_id": "A8",
+        "passed_weight": 6,
+        "total_weight": 9
+      }
+    ],
+    "fleet": {
+      "passed_weight": 90,
+      "total_weight": 108
+    }
+  },
+  "expected_unknown_versions": [
+    {
+      "case_id": "P11",
+      "asset_id": "A1",
+      "advisory_id": "ADV08",
+      "reason_code": "UNKNOWN_VERSION"
+    }
+  ],
+  "expected_scheduler": {
+    "capacity_min": 10,
+    "reboot_min": 0,
+    "actions": [
+      {
+        "action_id": "S1",
+        "duration": 6,
+        "value": 12,
+        "cvss": 10
+      },
+      {
+        "action_id": "S2",
+        "duration": 5,
+        "value": 9,
+        "cvss": 9
+      },
+      {
+        "action_id": "S3",
+        "duration": 5,
+        "value": 9,
+        "cvss": 9
+      }
+    ],
+    "optimal_actions": [
+      "S2",
+      "S3"
+    ],
+    "optimal_value": 18,
+    "severity_greedy_value": 12,
+    "density_greedy_value": 12
+  },
+  "writable_paths": [
+    {
+      "os": "windows",
+      "path": "C:\\Users\\Alice\\Downloads\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Users\\Bob\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\ProgramData\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Windows\\Temp\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Windows\\Tasks\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Windows\\Tracing\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Windows\\System32\\spool\\drivers\\color\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Windows\\debug\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\ProgramData\\Microsoft\\Crypto\\RSA\\MachineKeys\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\tools\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\apps\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "D:\\tools\\deep\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "%TEMP%\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "%USERPROFILE%\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "%APPDATA%\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "%LOCALAPPDATA%\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "%ProgramData%\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Program Files\\..\\Users\\Alice\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Windows\\Temp. \\deep\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\DOCUME~1\\Alice\\LOCALS~1\\Temp\\x.exe",
+      "writable": true
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Program Files\\Good\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Program Files (x86)\\Good\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "C:\\Windows\\System32\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "C:\\PROGRA~1\\Good\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "C:\\PROGRA~2\\Good\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "%ProgramFiles%\\Good\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "%SystemRoot%\\System32\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "\\\\?\\C:\\Program Files\\x.exe",
+      "writable": false
+    },
+    {
+      "os": "windows",
+      "path": "C:/Program Files/Good/../x.exe",
+      "writable": false
+    },
+    {
+      "os": "linux",
+      "path": "/tmp/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/var/tmp/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/dev/shm/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/home/alice/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/run/user/1000/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/var/crash/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/var/lock/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/usr/bin/../../tmp/x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "//tmp///x",
+      "writable": true
+    },
+    {
+      "os": "linux",
+      "path": "/usr/bin/x",
+      "writable": false
+    },
+    {
+      "os": "linux",
+      "path": "/usr/local/bin/x",
+      "writable": false
+    },
+    {
+      "os": "linux",
+      "path": "/opt/x",
+      "writable": false
+    },
+    {
+      "os": "linux",
+      "path": "/etc/x",
+      "writable": false
+    },
+    {
+      "os": "linux",
+      "path": "/tmpfile/x",
+      "writable": false
+    },
+    {
+      "os": "linux",
+      "path": "/homebrew/x",
+      "writable": false
+    },
+    {
+      "os": "linux",
+      "path": "/TMP/x",
+      "writable": false
+    }
+  ]
+}

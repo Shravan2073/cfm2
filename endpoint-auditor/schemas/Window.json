@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "capacity_min": {
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Capacity Min",
+      "type": "integer"
+    },
+    "start_day": {
+      "maximum": 36500,
+      "minimum": 0,
+      "title": "Start Day",
+      "type": "integer"
+    },
+    "window_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Window Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "window_id",
+    "start_day",
+    "capacity_min"
+  ],
+  "title": "Window",
+  "type": "object"
+}

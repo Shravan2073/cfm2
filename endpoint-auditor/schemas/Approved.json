@@ -1,0 +1,213 @@
+{
+  "$defs": {
+    "DenyRule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "path_pattern": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path Pattern"
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DenyRule",
+      "type": "object"
+    },
+    "HashAllow": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "name"
+      ],
+      "title": "HashAllow",
+      "type": "object"
+    },
+    "PathRule": {
+      "additionalProperties": false,
+      "properties": {
+        "os": {
+          "enum": [
+            "windows",
+            "linux"
+          ],
+          "title": "Os",
+          "type": "string"
+        },
+        "pattern": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "os"
+      ],
+      "title": "PathRule",
+      "type": "object"
+    },
+    "PinnedRule": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "PinnedRule",
+      "type": "object"
+    },
+    "PublisherRule": {
+      "additionalProperties": false,
+      "properties": {
+        "min_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Version"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "require_valid_sig": {
+          "default": true,
+          "title": "Require Valid Sig",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PublisherRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allow_hashes": {
+      "items": {
+        "$ref": "#/$defs/HashAllow"
+      },
+      "maxItems": 200000,
+      "title": "Allow Hashes",
+      "type": "array"
+    },
+    "deny": {
+      "items": {
+        "$ref": "#/$defs/DenyRule"
+      },
+      "maxItems": 200000,
+      "title": "Deny",
+      "type": "array"
+    },
+    "paths": {
+      "items": {
+        "$ref": "#/$defs/PathRule"
+      },
+      "maxItems": 200000,
+      "title": "Paths",
+      "type": "array"
+    },
+    "pinned": {
+      "items": {
+        "$ref": "#/$defs/PinnedRule"
+      },
+      "maxItems": 200000,
+      "title": "Pinned",
+      "type": "array"
+    },
+    "publishers": {
+      "items": {
+        "$ref": "#/$defs/PublisherRule"
+      },
+      "maxItems": 200000,
+      "title": "Publishers",
+      "type": "array"
+    }
+  },
+  "title": "Approved",
+  "type": "object"
+}

@@ -1,0 +1,208 @@
+[
+  {
+    "asset_id": "A1",
+    "config": {
+      "audit_logging": true,
+      "auto_update": true,
+      "disk_encrypted": true,
+      "edr_active": true,
+      "firewall": true,
+      "guest_enabled": false,
+      "local_admin_count": 2,
+      "password_min": 12,
+      "rdp_nla": true,
+      "screen_lock_seconds": 900,
+      "secure_boot": true,
+      "smb1": false,
+      "time_sync": true,
+      "uac": true,
+      "usb_restricted": true
+    },
+    "criticality": 3,
+    "hostname": "endpoint-1",
+    "os": "windows",
+    "reboot_min": 10,
+    "window_ids": [
+      "W1",
+      "W2"
+    ]
+  },
+  {
+    "asset_id": "A2",
+    "config": {
+      "audit_logging": true,
+      "auto_update": true,
+      "disk_encrypted": false,
+      "edr_active": true,
+      "firewall": true,
+      "guest_enabled": false,
+      "local_admin_count": 2,
+      "password_min": 12,
+      "rdp_nla": true,
+      "screen_lock_seconds": 900,
+      "secure_boot": true,
+      "smb1": false,
+      "time_sync": true,
+      "uac": true,
+      "usb_restricted": true
+    },
+    "criticality": 2,
+    "hostname": "endpoint-2",
+    "os": "windows",
+    "reboot_min": 10,
+    "window_ids": [
+      "W1"
+    ]
+  },
+  {
+    "asset_id": "A3",
+    "config": {
+      "audit_logging": true,
+      "auto_update": true,
+      "disk_encrypted": false,
+      "edr_active": true,
+      "firewall": false,
+      "guest_enabled": false,
+      "local_admin_count": 2,
+      "password_min": 12,
+      "rdp_nla": true,
+      "screen_lock_seconds": 900,
+      "secure_boot": true,
+      "smb1": false,
+      "time_sync": true,
+      "uac": true,
+      "usb_restricted": true
+    },
+    "criticality": 1,
+    "hostname": "endpoint-3",
+    "os": "windows",
+    "reboot_min": 10,
+    "window_ids": [
+      "W1",
+      "W2"
+    ]
+  },
+  {
+    "asset_id": "A4",
+    "config": {
+      "audit_logging": true,
+      "auto_update": false,
+      "disk_encrypted": false,
+      "edr_active": true,
+      "firewall": false,
+      "guest_enabled": false,
+      "local_admin_count": 2,
+      "password_min": 12,
+      "rdp_nla": true,
+      "screen_lock_seconds": 900,
+      "secure_boot": true,
+      "smb1": false,
+      "time_sync": true,
+      "uac": true,
+      "usb_restricted": true
+    },
+    "criticality": 2,
+    "hostname": "endpoint-4",
+    "os": "windows",
+    "reboot_min": 10,
+    "window_ids": [
+      "W2"
+    ]
+  },
+  {
+    "asset_id": "A5",
+    "config": {
+      "audit_logging": true,
+      "auto_update": false,
+      "disk_encrypted": false,
+      "edr_active": false,
+      "firewall": false,
+      "guest_enabled": false,
+      "local_admin_count": 2,
+      "password_min": 12,
+      "rdp_nla": true,
+      "screen_lock_seconds": 900,
+      "secure_boot": true,
+      "smb1": false,
+      "time_sync": true,
+      "uac": true,
+      "usb_restricted": true
+    },
+    "criticality": 3,
+    "hostname": "endpoint-5",
+    "os": "windows",
+    "reboot_min": 10,
+    "window_ids": [
+      "W1",
+      "W2"
+    ]
+  },
+  {
+    "asset_id": "A6",
+    "config": {
+      "audit_logging": true,
+      "auto_update": false,
+      "disk_encrypted": false,
+      "edr_active": false,
+      "firewall": false,
+      "guest_enabled": false,
+      "local_admin_count": 2,
+      "password_min": 12,
+      "rdp_nla": true,
+      "screen_lock_seconds": 900,
+      "secure_boot": true,
+      "smb1": true,
+      "time_sync": true,
+      "uac": true,
+      "usb_restricted": true
+    },
+    "criticality": 3,
+    "hostname": "windows-server-6",
+    "os": "windows",
+    "reboot_min": 10,
+    "window_ids": [
+      "W2"
+    ]
+  },
+  {
+    "asset_id": "A7",
+    "config": {
+      "audit_logging": true,
+      "auto_update": true,
+      "disk_encrypted": true,
+      "edr_active": true,
+      "firewall": true,
+      "password_min": 12,
+      "screen_lock_seconds": 900,
+      "time_sync": true,
+      "usb_restricted": true
+    },
+    "criticality": 1,
+    "hostname": "endpoint-7",
+    "os": "linux",
+    "reboot_min": 10,
+    "window_ids": [
+      "W1",
+      "W2"
+    ]
+  },
+  {
+    "asset_id": "A8",
+    "config": {
+      "audit_logging": true,
+      "auto_update": false,
+      "disk_encrypted": false,
+      "edr_active": true,
+      "firewall": false,
+      "password_min": 12,
+      "screen_lock_seconds": 900,
+      "time_sync": true,
+      "usb_restricted": true
+    },
+    "criticality": 2,
+    "hostname": "endpoint-8",
+    "os": "linux",
+    "reboot_min": 10,
+    "window_ids": []
+  }
+]

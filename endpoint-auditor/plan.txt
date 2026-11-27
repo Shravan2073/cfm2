@@ -1,0 +1,217 @@
+# TASK: Build the "Endpoint Compliance Auditor", a single lightweight tool that combines application control, patch management and baseline compliance, and produces an audit report with a risk-optimal patch schedule.
+
+You are a senior security-tooling engineer. Build this to be correct first, deterministic second, and demonstrably validated third. No placeholders, no TODOs, no stubbed modules. Work in the phases in section 8 and do not advance past a gate until it is green.
+
+## 0. Product spec (given, do not change)
+
+Inputs:
+- Endpoint inventory: programs with path, signer, hash, version (per asset).
+- Approved list (application-control policy source).
+- Vulnerability feed (JSON: affected/fixed versions, severity, exploitation status).
+- Short baseline checklist (15 items).
+
+Outputs:
+- Per program: ALLOW/DENY decision with rule ID, reason code and evidence.
+- Vulnerable software findings.
+- Patch schedule that maximizes risk reduced inside the maintenance window(s).
+- Compliance score (per asset and fleet) and an audit report.
+- 30/60/90-day remediation list.
+
+Core target: correct decisions on ALL test programs, correct vulnerability matches, schedule that maximizes risk reduced.
+Stretch: compensating controls for assets with no patch; trend chart across two audits.
+Test data: 60 programs, 8 assets, 10 advisories, 15-item checklist.
+Positioning: AppLocker/WDAC enforce policy, scanners find flaws, CIS-CAT audits; this tool does all three and plans the patching. You must produce MEASURED evidence for that claim (section 6.5).
+
+## 1. Non-negotiable engineering rules
+
+1. Python >=3.11. Runtime deps: `pydantic>=2`, `ortools` (CP-SAT; optional extra, with graceful fallback to the DP scheduler and a clear warning). Everything else stdlib (argparse, json, hashlib, re, datetime, dataclasses). Dev deps: `pytest`, `hypothesis`, `packaging` (differential testing only), `mypy`, `ruff`, `pytest-cov`.
+2. Pure-core architecture: all modules except `cli.py` and `report.py` I/O are pure functions over typed models. No global state, no network, no filesystem access to the audited paths (inventory paths are strings; never stat/open them).
+3. DETERMINISM: no wall clock, no randomness, no dict/set iteration order dependence. The audit date comes from `--as-of YYYY-MM-DD` (required). Sort every collection by an explicit total key. Two runs on identical input must produce byte-identical JSON/MD/HTML. CP-SAT must run with `num_workers=1` and a fixed `random_seed`. Add a test that hashes the outputs of two runs.
+4. INPUT IS UNTRUSTED (program names, paths and signers are attacker-controlled): validate with pydantic (strict types, max field lengths, max file size 50 MB, max 200k rows). Use no `eval`, no `pickle`, no regexes built from input without `re.escape`, and no ReDoS-prone patterns (implement glob matching with an iterative matcher, not nested-quantifier regex). HTML output must escape all interpolated values; Markdown output must escape pipes, backticks and newlines in table cells. Add tests with hostile strings (`<script>`, `|`, newline, RTL override U+202E, 4 KB path).
+5. Strict typing (`mypy --strict` clean), `ruff` clean, coverage >=90% on `policy`, `normalize`, `writable`, `versions`, `vulnmatch`, `scheduler`, `compliance`.
+6. Never silently drop data: malformed rows are collected into an `input_errors` section of the report and the exit code reflects it; they are never skipped quietly.
+7. Every decision and finding carries evidence (what matched what) so a reader can verify it without reading code.
+8. Write `ASSUMPTIONS.md` first (section 2) and keep it authoritative; every assumption is cited by ID in code comments where it applies.
+
+## 2. Spec gaps: implement exactly these decisions (record in ASSUMPTIONS.md as A1..An)
+
+- A1 Writable folders: the inventory has no ACLs. Use heuristic path classification (section 4.3), overridable by an optional per-program `writable_by_users: bool` (explicit value always wins).
+- A2 Asset metadata (optional, with defaults): `criticality` 1-3 (default 2), `os` (`windows`|`linux`), `window_ids`, `reboot_min` (default 10), `config{}` for baseline facts.
+- A3 `signer` is an asserted string. Optional `sig_valid: bool` (default true when signer is non-empty, false when empty). The tool does NOT do cryptographic verification and the report says so.
+- A4 Affected-range semantics (OSV-style): installed version `v` is affected by a range iff `introduced <= v < fixed` (or `<= last_affected`). Multiple ranges per advisory are allowed. `introduced` defaults to `0`.
+- A5 Checklist items are predicates over `asset.config` (section 4.8), with an `applies_to` OS filter. Non-applicable items are excluded from the denominator.
+- A6 "60 programs / 8 assets" means 60 inventory rows distributed across 8 assets, each row carrying `asset_id`.
+- A7 Patch duration `patch_min` is per (product) from the feed with default 15; reboot cost is per asset per window and charged once per asset per window if any patch there needs reboot.
+- A8 Risk weights and SLA days are configuration (`config.toml` defaults), not constants in code.
+
+## 3. Repository layout
+
+```
+endpoint-auditor/
+  pyproject.toml  README.md  ASSUMPTIONS.md  VALIDATION.md (generated)  Makefile
+  src/auditor/
+    models.py        # pydantic models + JSON Schema export
+    normalize.py     # path/publisher/product canonicalization
+    writable.py      # writable-directory classification
+    policy.py        # decision engine + policy linter
+    versions.py      # version parse/compare/range
+    vulnmatch.py     # advisory -> installed software matching
+    risk.py          # risk scoring
+    scheduler.py     # DP knapsack (baseline/oracle) + CP-SAT multi-window
+    controls.py      # compensating controls (stretch)
+    compliance.py    # checklist engine, scoring, 30/60/90 bucketing
+    report.py        # JSON (source of truth) -> MD, HTML (inline SVG, no CDN)
+    trend.py         # two-audit diff + SVG chart (stretch)
+    ablation.py      # baseline modes for comparison evidence
+    cli.py
+  tests/
+    unit/ property/ metamorphic/ golden/ security/ perf/
+    data/cases.yaml            # SINGLE SOURCE of test inputs AND hand-authored expectations
+    data/gen_fixtures.py       # cases.yaml -> inventory/approved/advisories/checklist/assets + expected/*.json
+    data/expected/             # committed, generated from cases.yaml ONLY, never from tool output
+```
+
+CLI:
+```
+auditor audit --inventory inv.json --assets assets.json --approved approved.json \
+  --advisories feed.json --checklist checklist.json --schedule schedule.json \
+  [--controls controls.json] [--baseline-audit prev_audit.json] \
+  --as-of 2026-12-01 --out outdir/ [--mode full|path-only|scanner-only|severity-sched] [--fail-under 80]
+auditor compare prev.json curr.json --out trend/
+auditor lint-policy --approved approved.json
+```
+Exit codes: 0 ok, 1 score below `--fail-under`, 2 input validation errors, 3 internal error.
+
+## 4. Module specifications
+
+### 4.1 Data contracts (pydantic models; export JSON Schemas to `schemas/`)
+
+- `Program{asset_id, name, path, signer, sha256, version, sig_valid?, writable_by_users?}`; `sha256` is 64-hex lowercase (normalize case, reject other lengths).
+- `Asset{asset_id, hostname, os, criticality, window_ids[], reboot_min, config{}}`.
+- `Approved{allow_hashes[{sha256,name}], publishers[{name,min_version?,require_valid_sig=true}], paths[{pattern,os}], deny[{sha256?|publisher?|path_pattern?, id}], pinned[{path,sha256}]}`.
+- `Advisory{id, aliases[], product, product_aliases[], ranges[{introduced?,fixed?,last_affected?}], cvss, severity?, exploitation: none|poc|active, attack_vector: network|adjacent|local|physical, reboot_required, patch_min?, fix_available: bool, depends_on?[advisory_id]}`.
+- `Window{window_id, start_day (offset from as_of), capacity_min}`.
+- `ChecklistItem{id, title, weight 1-3, applies_to[], predicate{key, op: eq|ne|gte|lte|in|exists, value}}`.
+
+### 4.2 normalize.py (most bug-prone, so be exhaustive)
+Canonicalize paths per OS WITHOUT touching a filesystem:
+- Windows: case-fold, unify `\` and `/`, resolve `.` and `..` lexically (never allow escaping above the root; if it would, mark `PATH_ESCAPE` and treat as unresolvable -> DENY), expand a fixed set of env vars (`%ProgramFiles%`, `%ProgramFiles(x86)%`, `%SystemRoot%`, `%WINDIR%`, `%USERPROFILE%`, `%TEMP%`, `%APPDATA%`, `%LOCALAPPDATA%`, `%ProgramData%`) from a per-OS table, strip trailing dots/spaces per component, handle `\\?\` and `\\?\UNC\` prefixes, treat UNC paths (`\\server\share`) as their own class (remote, writable-unknown, default untrusted), resolve 8.3 short names via an explicit alias table (`PROGRA~1` -> `program files`, `PROGRA~2` -> `program files (x86)`, `DOCUME~1`, `LOCALS~1`); unknown `~N` tokens are flagged `UNRESOLVED_SHORTNAME` and cannot match an allow path rule.
+- Linux: case-sensitive, resolve `..`, collapse `//`, reject NUL.
+- Publisher: NFKC normalize, casefold, strip a closed suffix list (`inc`, `inc.`, `corp`, `corporation`, `llc`, `ltd`, `gmbh`) at the END only, collapse whitespace; then EXACT comparison. No fuzzy matching. Homoglyph defence: after NFKC, any non-ASCII letter in a publisher name that is not in the policy's own allowed charset is flagged `CONFUSABLE_PUBLISHER` (this catches `Micr0soft` only through exact mismatch and Cyrillic `о` through the flag).
+- Product names: alias table `vendor:product` -> canonical key.
+
+### 4.3 writable.py
+`classify(path, os, override) -> WritableVerdict{writable: bool, signals[], evidence}`; the explicit override wins. Signals:
+1. Known user-writable roots. Windows: `%USERPROFILE%\**`, `%TEMP%`, `%LOCALAPPDATA%`, `%APPDATA%`, `%ProgramData%\**`, `%SystemRoot%\Temp`, `%SystemRoot%\Tasks`, `%SystemRoot%\Tracing`, `%SystemRoot%\System32\spool\drivers\color`, `%SystemRoot%\debug`, `...\Microsoft\Crypto\RSA\MachineKeys`. Linux: `/tmp`, `/var/tmp`, `/dev/shm`, `/home/**`, `/run/user/**`, `/var/crash`, `/var/lock`.
+2. Direct children of a drive root other than `windows`, `program files`, `program files (x86)`, `users`, `programdata` (these often inherit `Authenticated Users:Modify`, e.g. `C:\tools`, `C:\apps`).
+3. Ancestor walk: abusable if ANY ancestor is writable.
+Return all matching signals as evidence. Table-driven and unit-tested with a labeled path file (>=40 positives/negatives including traversal and 8.3 tricks).
+
+### 4.4 policy.py (precedence modeled on AppLocker/WDAC; first match wins, all evaluated in this order)
+1. Explicit deny (hash | publisher | path) -> `DENY / EXPLICIT_DENY` (rule id of the deny).
+2. Unresolvable path (`PATH_ESCAPE`) -> `DENY / PATH_UNRESOLVABLE`.
+3. Hash allow -> `ALLOW / HASH_ALLOW`. If the location is writable, still ALLOW but emit a finding `ALLOWED_FROM_WRITABLE_LOCATION` (an allow-hash is an identity claim, and the finding is a risk signal).
+4. Pinned path whose hash differs -> `DENY / HASH_MISMATCH_TAMPER` (path was approved, content changed).
+5. Publisher rule matches (normalized exact): `sig_valid` false -> `DENY / SIGNATURE_INVALID`; version below `min_version` -> `DENY / PUBLISHER_VERSION_BELOW_MIN`; else `ALLOW / PUBLISHER_ALLOW`.
+6. Path rule matches: location writable -> `DENY / PATH_RULE_IN_WRITABLE_DIR`; else `ALLOW / PATH_ALLOW`.
+7. Else -> `DENY / NO_MATCHING_RULE`.
+Every `Decision` = `{program_key, decision, reason_code, rule_id, evidence{matched_value, expected_value, normalized_path, writable_signals[]}, findings[]}`.
+`lint-policy` flags: path rules that overlap writable dirs, over-broad wildcards (`C:\*`, `*`, `**\*.exe`), publisher rules without `require_valid_sig`, duplicate/shadowed rules, deny rules that shadow every allow, and allow-hash entries for names that also appear in deny.
+
+### 4.5 versions.py
+Own implementation (do not wrap `packaging`; use it only as a test oracle).
+- Tokenize on `(\d+|[A-Za-z]+)`; separators `.`, `-`, `_`, `+` are boundaries; strip `+build` metadata; support an optional `N:` epoch.
+- Numeric segments compare as integers; missing segments pad with 0 (`1.2 == 1.2.0 == 1.2.0.0`); compare numerically, so `1.10 > 1.9`.
+- Pre-release order `dev < alpha(a) < beta(b) < rc(c) < release < post(p)`; `1.0rc1 < 1.0`; `1.0.post1 > 1.0`.
+- Unparseable versions produce a `VersionParseError`, which the matcher reports as `UNKNOWN_VERSION` finding (surfaced, not treated as safe and not treated as vulnerable).
+- Provide `compare`, `in_range`, and `max_fixed`.
+
+### 4.6 vulnmatch.py
+- Match on canonical product key via the alias table; then evaluate every range of every advisory against the installed version.
+- Output `VulnFinding{finding_id, asset_id, program_key, advisory_id, installed, matched_range, fixed_in|None, exploitation, cvss}`.
+- BRANCH-AWARE TARGET: per (asset, product install), target version = the `fixed` of the range containing the installed version, taking the max `fixed` over all advisories matching in that branch. If any matching advisory has no fix in the branch, that advisory is `NO_FIX` and goes to the compensating-controls path; the others still produce a patch action.
+- Dedupe: several advisories on the same install collapse into ONE `PatchAction` that lists all advisories it resolves.
+- Stable IDs: `finding_id = sha1(f"{asset_id}|{kind}|{subject}")[:10]` where `subject` is canonical (advisory id + product key + install path).
+- Negative control: advisories for non-installed products produce nothing.
+
+### 4.7 risk.py and scheduler.py
+Risk per (advisory, asset): `risk = (cvss/10) * (1 + w_active*[exploitation==active] + w_poc*[exploitation==poc]) * criticality`. Defaults `w_active=1.0`, `w_poc=0.25`, in config. Must be monotonic in cvss, exploitation level and criticality (property-tested).
+`PatchAction{action_id, asset_id, product, target_version, advisories[], value=sum of distinct advisory risks, duration=patch_min, reboot_required, deadline_day}`.
+
+Scheduler A (core, exact): single window, 0/1 knapsack over integer minutes (include reboot cost once per asset if any selected action there needs reboot, so model it as a grouped knapsack: per asset choose a subset; solve each asset's best value as a function of its minutes, then combine across assets with a second DP. Do NOT fake it by folding the reboot into each item). Tie-break deterministically: max value, then min minutes, then lexicographic action_ids. Backtrack with a keep-table. This is also the baseline/oracle.
+Scheduler B (multi-window, CP-SAT): variables `x[i,w]`, `y[a,w]`; constraints `sum_w x[i,w] <= 1`, `x[i,w] <= y[a(i),w]` for reboot actions, `sum_i d_i x[i,w] + sum_a r_a y[a,w] <= cap_w`, window eligibility per asset, dependency `x[j,w'] -> sum_{w<=w'} x[i,w]` and respect `depends_on`. Objective: maximize `sum risk_i * (H - day(w)) * x[i,w]` (risk-days avoided), integer-scaled by x1000; a second lexicographic pass minimizes used minutes. Anything not schedulable by its deadline (bucket day) is flagged `SLA_BREACH_RISK` and routed to compensating controls.
+Required output: schedule per window with action ids, minutes used/capacity, risk reduced, plus an `unscheduled[]` list with the reason (`CAPACITY`, `NO_ELIGIBLE_WINDOW`, `NO_FIX`).
+Cross-check: with reboot and dependency constraints disabled and a single window, B must equal A in objective value on all test data (assert in tests).
+
+### 4.8 compliance.py
+- Checklist predicates are evaluated over `asset.config`; the missing key means FAIL (not N/A) unless `applies_to` excludes the OS.
+- Items (15): full-disk encryption, host firewall enabled, auto-update enabled, AV/EDR active, SMBv1 off, RDP requires NLA, UAC enabled, audit logging on, USB storage restricted, guest account disabled, Secure Boot on, screen-lock timeout <= 900 s, min password length >= 12, local admin count <= 2, time sync configured.
+- Per-asset compliance % = `sum(weight*pass) / sum(weight of applicable)`. Fleet % pooled the same way. Report sub-scores: baseline %, app-control % (allowed / total programs), patch hygiene % (installs with no open finding / total installs). Headline `overall = 0.4*baseline + 0.3*app_control + 0.3*patch` (weights configurable); also always show the three components.
+- 30/60/90 remediation list: 30 days = `exploitation==active` OR cvss>=9 OR failed checklist weight 3 OR DENY reasons {`HASH_MISMATCH_TAMPER`, `EXPLICIT_DENY`}; 60 days = cvss 7-8.9 OR checklist weight 2 OR `PATH_RULE_IN_WRITABLE_DIR`, `SIGNATURE_INVALID`; 90 days = everything else. Each entry: id, asset, action, reason, deadline date (`as_of + N`), scheduled window (if any), SLA status.
+
+### 4.9 controls.py (stretch)
+`controls.json` catalog: `{control_id, mitigates_vectors[], effectiveness 0-1, assumption_note}`, for example network segmentation/firewall rule (network, 0.6), deny-by-hash of the vulnerable binary (local/network, 0.7), feature disable (0.5), IPS/virtual patch (network, 0.55), enhanced monitoring (any, 0.2). For each unpatched finding choose the applicable set; residual = `risk * prod(1 - e_k)`, with total effectiveness capped at 0.9. Residual risk is reported separately and NEVER alters "risk reduced by patching". The report must state that effectiveness values are assumptions, not measurements.
+
+### 4.10 trend.py (stretch)
+Diff two audit JSONs by stable `finding_id` into `new | resolved | persistent`; show deltas of compliance %, total risk, count by bucket. Render a dependency-free, deterministic inline-SVG chart (grouped bars + delta labels). Validate with a synthetic second audit whose resolved/new sets are known exactly.
+
+### 4.11 report.py
+JSON is the source of truth (schema-validated, includes `tool_version`, `as_of`, input file SHA-256s, `assumptions_version`, `input_errors`). Render Markdown and a single-file HTML (inline CSS/SVG, no external requests). Sections: executive summary (scores, counts), decisions table (filterable in HTML via inline JS-free `<details>` grouping), vulnerable software, patch schedule per window (with minutes used/capacity and risk reduced), 30/60/90 list, compliance by asset and by checklist item, compensating controls, policy lint, input errors, method and assumptions. Every row links decision -> rule ID -> evidence.
+
+## 5. Test data (build via tests/data/gen_fixtures.py from tests/data/cases.yaml)
+
+`cases.yaml` is hand-authored. Each case declares the program row AND its expected `{decision, reason_code}` AND the expected vulnerability pairs. The generator emits fixtures plus `expected/*.json`. The auditor never reads `cases.yaml`. Hashes are `sha256(f"{name}|{version}|{variant}")` for reproducibility.
+
+60-program coverage matrix (IDs P01-P60):
+
+| Category | n | Expected |
+|---|---|---|
+| Allowed by hash | 14 | ALLOW / HASH_ALLOW (2 of them in a writable dir: ALLOW + finding) |
+| Allowed by publisher | 10 | ALLOW / PUBLISHER_ALLOW |
+| Allowed by path (Program Files / /usr/bin) | 6 | ALLOW / PATH_ALLOW |
+| Pinned path, hash differs | 4 | DENY / HASH_MISMATCH_TAMPER |
+| Look-alike publisher (`Micr0soft`, `Microsoft Corp.` vs `Microsoft Corporation` ok-case, Cyrillic `о`) | 4 | DENY / NO_MATCHING_RULE (+ CONFUSABLE flag where applicable) |
+| Unsigned, no rule | 4 | DENY / NO_MATCHING_RULE |
+| Unknown binaries under Downloads/Temp/AppData/ProgramData | 5 | DENY / NO_MATCHING_RULE with writable evidence |
+| Path rule covering a writable dir | 3 | DENY / PATH_RULE_IN_WRITABLE_DIR |
+| Explicit deny hash | 3 | DENY / EXPLICIT_DENY |
+| Normalization tricks (`..` traversal out of Program Files, mixed case/slashes, 8.3 `PROGRA~1`) | 3 | per-case (author them, including one that must be ALLOW and two that must be DENY) |
+| Unknown programs | 4 | DENY / NO_MATCHING_RULE |
+
+8 assets: mix of 5 Windows client, 1 Windows Server, 2 Linux; criticality 1/2/3 all present; different `window_ids`, with at least one asset eligible for only one window and one asset that has no window (forces `NO_ELIGIBLE_WINDOW`).
+10 advisories must include: installed == fixed (NOT vulnerable); installed == fixed-1 patch (vulnerable); `1.2` vs `1.2.0`; an `rc` build below the release fix; two branches (`[2.4.0,2.4.58)`, `[3.0.0,3.1.2)`) on one product with installs in each branch; two advisories on the same install (one action, summed value); an advisory for an uninstalled product (negative); one `fix_available=false`; one `exploitation=active` critical; one `depends_on` pair; one advisory with an unparseable installed version.
+15 checklist items per 4.8, with asset configs authored so that per-asset scores are hand-computable. Hand-compute expected scores for ALL 8 assets in `cases.yaml` comments and `expected/compliance.json`.
+Schedule fixtures: window W1 capacity small enough that greedy-by-severity is provably suboptimal on at least one case (design the instance so the optimum differs from the greedy, and document the numbers), plus a multi-window `schedule.json`.
+Also provide `perf/` generator: 5,000 programs x 200 assets x 500 advisories must complete the full audit in under 10 s on a laptop (CP-SAT with time limit 5 s and gap report).
+
+## 6. Validation (all must be automated and wired to `make validate`, which writes VALIDATION.md)
+
+6.1 Traceability table (requirement -> test -> pass criterion -> result):
+- Decisions: 60/60 exact match on (decision, reason_code, rule_id class).
+- Writable detection: 100% on the labeled path set.
+- Vulnerability matches: precision = recall = 1.0 on hand-labeled (asset, advisory) pairs incl. negatives.
+- Schedule: DP objective == brute-force enumeration (n<=20, all subsets) on every fixture; CP-SAT == DP when constraints disabled; schedule objective >= greedy-by-severity and >= greedy-by-value/minute, strictly greater on the designed instance.
+- Compliance: exact match to hand-computed scores for all 8 assets and fleet.
+- Report: every decision has rule_id, reason_code and evidence (JSON-Schema validated).
+6.2 Differential tests: `versions.compare` vs `packaging.version` on PEP 440 inputs (>=10k Hypothesis-generated pairs) and vs a hand-written semver oracle on the semver subset; documented list of intentional divergences.
+6.3 Property tests (Hypothesis): compare is antisymmetric/transitive/total; `v == pad(v)`; range membership consistent with compare; scheduler never exceeds capacity; adding an action never lowers the optimum; removing an action never raises it; risk monotonic in cvss/exploitation/criticality; normalize is idempotent (`n(n(p)) == n(p)`); a path never normalizes to something that escapes its root.
+6.4 Metamorphic tests: shuffle inventory/advisory order -> identical report bytes; rename asset IDs consistently -> identical decisions; flip one hash nibble on an allow-hash program -> DENY (`NO_MATCHING_RULE` or `HASH_MISMATCH_TAMPER` if pinned); move an allowed binary into `%TEMP%` -> DENY for path/publisher-less rules; double every window capacity -> optimum never decreases; duplicate the inventory under a new asset -> findings scale linearly.
+6.5 Ablation for the "Comparison" requirement (ablation.py, `--mode`): (a) `path-only` (AppLocker-like path rules): count tampered, look-alike and writable-dir programs wrongly ALLOWed vs full mode; (b) `scanner-only`: findings without scheduling or app control; (c) `severity-sched`: schedule by severity order; report absolute and % risk-reduced gap vs optimal. Output a comparison table with real numbers into the report and VALIDATION.md. State plainly that these baselines are in-tool emulations, not runs of the real products.
+6.6 Security tests: hostile-string suite (HTML/Markdown injection, oversized fields, bad hashes, duplicate rows, NUL bytes, path with 4 KB length, deeply nested `..`); fuzz `normalize` and `versions` for crashes and runtime (no input may take >50 ms).
+6.7 Determinism test: run the whole pipeline twice (and once with shuffled input) and assert identical SHA-256 of all outputs.
+
+## 7. Documentation deliverables
+README (quickstart, CLI, sample output screenshot as text), ASSUMPTIONS.md, a design note of <=2 pages covering precedence rationale, scheduler formulation (with the ILP written out) and limits (no real signature verification, heuristic writable detection, assumed control effectiveness, feed trust), and VALIDATION.md generated by the harness.
+
+## 8. Phases and gates (stop and fix at each gate; commit after each)
+
+1. Schemas + ASSUMPTIONS.md + cases.yaml + generator + hand-authored expectations. GATE: fixtures generate; expected files contain 60 program expectations and 8 compliance scores; schema validation passes.
+2. versions.py + vulnmatch.py with differential/property tests. GATE: vuln precision=recall=1.0, differential suite green.
+3. normalize.py + writable.py + policy.py. GATE: 60/60 decisions, writable set 100%, lint tests green, hostile-string tests green.
+4. risk.py + scheduler.py (DP, brute-force oracle, then CP-SAT). GATE: optimum == oracle everywhere, CP-SAT == DP on the reduced problem, greedy strictly beaten on the designed case.
+5. compliance.py + 30/60/90 + report.py (JSON/MD/HTML) + CLI. GATE: compliance exact, schema-valid report, determinism test green.
+6. ablation.py + VALIDATION generation + perf test. GATE: comparison table with real numbers, perf under budget.
+7. Stretch: controls.py, trend.py with synthetic two-audit test. GATE: residual risk <= raw risk everywhere, trend diff exact.
+
+## 9. How to report back
+After each phase: list files changed, test counts and results, any assumption you added (with ID), and any spec ambiguity you resolved. If a gate fails, show the failing case and fix the code, never the expected data, unless the expectation is demonstrably wrong against the case design (then explain why). Do not ask me questions unless blocked; make a documented assumption instead. Finish with `make validate` output and the generated VALIDATION.md.

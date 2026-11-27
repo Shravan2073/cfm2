@@ -1,0 +1,782 @@
+{
+  "$defs": {
+    "Advisory": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 200000,
+          "title": "Aliases",
+          "type": "array"
+        },
+        "attack_vector": {
+          "enum": [
+            "network",
+            "adjacent",
+            "local",
+            "physical"
+          ],
+          "title": "Attack Vector",
+          "type": "string"
+        },
+        "cvss": {
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Cvss",
+          "type": "number"
+        },
+        "depends_on": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 200000,
+          "title": "Depends On",
+          "type": "array"
+        },
+        "exploitation": {
+          "enum": [
+            "none",
+            "poc",
+            "active"
+          ],
+          "title": "Exploitation",
+          "type": "string"
+        },
+        "fix_available": {
+          "title": "Fix Available",
+          "type": "boolean"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "patch_min": {
+          "default": 15,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Patch Min",
+          "type": "integer"
+        },
+        "product": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "product_aliases": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 200000,
+          "title": "Product Aliases",
+          "type": "array"
+        },
+        "ranges": {
+          "items": {
+            "$ref": "#/$defs/AffectedRange"
+          },
+          "maxItems": 200000,
+          "minItems": 1,
+          "title": "Ranges",
+          "type": "array"
+        },
+        "reboot_required": {
+          "title": "Reboot Required",
+          "type": "boolean"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity"
+        }
+      },
+      "required": [
+        "id",
+        "product",
+        "ranges",
+        "cvss",
+        "exploitation",
+        "attack_vector",
+        "reboot_required",
+        "fix_available"
+      ],
+      "title": "Advisory",
+      "type": "object"
+    },
+    "AffectedRange": {
+      "additionalProperties": false,
+      "properties": {
+        "fixed": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixed"
+        },
+        "introduced": {
+          "default": "0",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Introduced",
+          "type": "string"
+        },
+        "last_affected": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Affected"
+        }
+      },
+      "title": "AffectedRange",
+      "type": "object"
+    },
+    "Approved": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_hashes": {
+          "items": {
+            "$ref": "#/$defs/HashAllow"
+          },
+          "maxItems": 200000,
+          "title": "Allow Hashes",
+          "type": "array"
+        },
+        "deny": {
+          "items": {
+            "$ref": "#/$defs/DenyRule"
+          },
+          "maxItems": 200000,
+          "title": "Deny",
+          "type": "array"
+        },
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/PathRule"
+          },
+          "maxItems": 200000,
+          "title": "Paths",
+          "type": "array"
+        },
+        "pinned": {
+          "items": {
+            "$ref": "#/$defs/PinnedRule"
+          },
+          "maxItems": 200000,
+          "title": "Pinned",
+          "type": "array"
+        },
+        "publishers": {
+          "items": {
+            "$ref": "#/$defs/PublisherRule"
+          },
+          "maxItems": 200000,
+          "title": "Publishers",
+          "type": "array"
+        }
+      },
+      "title": "Approved",
+      "type": "object"
+    },
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "title": "Config",
+          "type": "object"
+        },
+        "criticality": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Criticality",
+          "type": "integer"
+        },
+        "hostname": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Hostname",
+          "type": "string"
+        },
+        "os": {
+          "enum": [
+            "windows",
+            "linux"
+          ],
+          "title": "Os",
+          "type": "string"
+        },
+        "reboot_min": {
+          "default": 10,
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Reboot Min",
+          "type": "integer"
+        },
+        "window_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 200000,
+          "title": "Window Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "hostname",
+        "os"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "ChecklistItem": {
+      "additionalProperties": false,
+      "properties": {
+        "applies_to": {
+          "items": {
+            "enum": [
+              "windows",
+              "linux"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Applies To",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "predicate": {
+          "$ref": "#/$defs/Predicate"
+        },
+        "title": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Weight",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "weight",
+        "predicate"
+      ],
+      "title": "ChecklistItem",
+      "type": "object"
+    },
+    "Control": {
+      "additionalProperties": false,
+      "properties": {
+        "assumption_note": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Assumption Note",
+          "type": "string"
+        },
+        "control_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Control Id",
+          "type": "string"
+        },
+        "effectiveness": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Effectiveness",
+          "type": "number"
+        },
+        "mitigates_vectors": {
+          "items": {
+            "enum": [
+              "network",
+              "adjacent",
+              "local",
+              "physical",
+              "any"
+            ],
+            "type": "string"
+          },
+          "title": "Mitigates Vectors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "control_id",
+        "mitigates_vectors",
+        "effectiveness",
+        "assumption_note"
+      ],
+      "title": "Control",
+      "type": "object"
+    },
+    "DenyRule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "path_pattern": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path Pattern"
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DenyRule",
+      "type": "object"
+    },
+    "HashAllow": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "name"
+      ],
+      "title": "HashAllow",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "PathRule": {
+      "additionalProperties": false,
+      "properties": {
+        "os": {
+          "enum": [
+            "windows",
+            "linux"
+          ],
+          "title": "Os",
+          "type": "string"
+        },
+        "pattern": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "os"
+      ],
+      "title": "PathRule",
+      "type": "object"
+    },
+    "PinnedRule": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "PinnedRule",
+      "type": "object"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "eq",
+            "ne",
+            "gte",
+            "lte",
+            "in",
+            "exists"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "key",
+        "op"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    },
+    "Program": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        },
+        "sig_valid": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sig Valid"
+        },
+        "signer": {
+          "maxLength": 256,
+          "title": "Signer",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "writable_by_users": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Writable By Users"
+        }
+      },
+      "required": [
+        "asset_id",
+        "name",
+        "path",
+        "signer",
+        "sha256",
+        "version"
+      ],
+      "title": "Program",
+      "type": "object"
+    },
+    "PublisherRule": {
+      "additionalProperties": false,
+      "properties": {
+        "min_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Version"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "require_valid_sig": {
+          "default": true,
+          "title": "Require Valid Sig",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PublisherRule",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity_min": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Capacity Min",
+          "type": "integer"
+        },
+        "start_day": {
+          "maximum": 36500,
+          "minimum": 0,
+          "title": "Start Day",
+          "type": "integer"
+        },
+        "window_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Window Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "window_id",
+        "start_day",
+        "capacity_min"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "advisories": {
+      "items": {
+        "$ref": "#/$defs/Advisory"
+      },
+      "maxItems": 200000,
+      "title": "Advisories",
+      "type": "array"
+    },
+    "approved": {
+      "$ref": "#/$defs/Approved"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "maxItems": 200000,
+      "title": "Assets",
+      "type": "array"
+    },
+    "checklist": {
+      "items": {
+        "$ref": "#/$defs/ChecklistItem"
+      },
+      "maxItems": 200000,
+      "title": "Checklist",
+      "type": "array"
+    },
+    "controls": {
+      "items": {
+        "$ref": "#/$defs/Control"
+      },
+      "maxItems": 200000,
+      "title": "Controls",
+      "type": "array"
+    },
+    "inventory": {
+      "items": {
+        "$ref": "#/$defs/Program"
+      },
+      "maxItems": 200000,
+      "title": "Inventory",
+      "type": "array"
+    },
+    "schedule": {
+      "items": {
+        "$ref": "#/$defs/Window"
+      },
+      "maxItems": 200000,
+      "title": "Schedule",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inventory",
+    "assets",
+    "approved",
+    "advisories",
+    "checklist",
+    "schedule"
+  ],
+  "title": "FixtureInputs",
+  "type": "object"
+}

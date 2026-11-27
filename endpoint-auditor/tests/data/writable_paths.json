@@ -1,0 +1,227 @@
+[
+  {
+    "os": "windows",
+    "path": "C:\\Users\\Alice\\Downloads\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Users\\Bob\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\ProgramData\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Windows\\Temp\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Windows\\Tasks\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Windows\\Tracing\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Windows\\System32\\spool\\drivers\\color\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Windows\\debug\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\ProgramData\\Microsoft\\Crypto\\RSA\\MachineKeys\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\tools\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\apps\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "D:\\tools\\deep\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "%TEMP%\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "%USERPROFILE%\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "%APPDATA%\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "%LOCALAPPDATA%\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "%ProgramData%\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Program Files\\..\\Users\\Alice\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Windows\\Temp. \\deep\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\DOCUME~1\\Alice\\LOCALS~1\\Temp\\x.exe",
+    "writable": true
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Program Files\\Good\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Program Files (x86)\\Good\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "C:\\Windows\\System32\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "C:\\PROGRA~1\\Good\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "C:\\PROGRA~2\\Good\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "%ProgramFiles%\\Good\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "%SystemRoot%\\System32\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "\\\\?\\C:\\Program Files\\x.exe",
+    "writable": false
+  },
+  {
+    "os": "windows",
+    "path": "C:/Program Files/Good/../x.exe",
+    "writable": false
+  },
+  {
+    "os": "linux",
+    "path": "/tmp/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/var/tmp/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/dev/shm/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/home/alice/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/run/user/1000/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/var/crash/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/var/lock/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/usr/bin/../../tmp/x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "//tmp///x",
+    "writable": true
+  },
+  {
+    "os": "linux",
+    "path": "/usr/bin/x",
+    "writable": false
+  },
+  {
+    "os": "linux",
+    "path": "/usr/local/bin/x",
+    "writable": false
+  },
+  {
+    "os": "linux",
+    "path": "/opt/x",
+    "writable": false
+  },
+  {
+    "os": "linux",
+    "path": "/etc/x",
+    "writable": false
+  },
+  {
+    "os": "linux",
+    "path": "/tmpfile/x",
+    "writable": false
+  },
+  {
+    "os": "linux",
+    "path": "/homebrew/x",
+    "writable": false
+  },
+  {
+    "os": "linux",
+    "path": "/TMP/x",
+    "writable": false
+  }
+]

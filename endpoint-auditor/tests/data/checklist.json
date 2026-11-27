@@ -1,0 +1,179 @@
+[
+  {
+    "applies_to": [],
+    "id": "B01",
+    "predicate": {
+      "key": "disk_encrypted",
+      "op": "eq",
+      "value": true
+    },
+    "title": "Full-disk encryption",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B02",
+    "predicate": {
+      "key": "firewall",
+      "op": "eq",
+      "value": true
+    },
+    "title": "Host firewall enabled",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B03",
+    "predicate": {
+      "key": "auto_update",
+      "op": "eq",
+      "value": true
+    },
+    "title": "Automatic updates enabled",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B04",
+    "predicate": {
+      "key": "edr_active",
+      "op": "eq",
+      "value": true
+    },
+    "title": "AV/EDR active",
+    "weight": 1
+  },
+  {
+    "applies_to": [
+      "windows"
+    ],
+    "id": "B05",
+    "predicate": {
+      "key": "smb1",
+      "op": "eq",
+      "value": false
+    },
+    "title": "SMBv1 disabled",
+    "weight": 1
+  },
+  {
+    "applies_to": [
+      "windows"
+    ],
+    "id": "B06",
+    "predicate": {
+      "key": "rdp_nla",
+      "op": "eq",
+      "value": true
+    },
+    "title": "RDP requires NLA",
+    "weight": 1
+  },
+  {
+    "applies_to": [
+      "windows"
+    ],
+    "id": "B07",
+    "predicate": {
+      "key": "uac",
+      "op": "eq",
+      "value": true
+    },
+    "title": "UAC enabled",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B08",
+    "predicate": {
+      "key": "audit_logging",
+      "op": "eq",
+      "value": true
+    },
+    "title": "Audit logging enabled",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B09",
+    "predicate": {
+      "key": "usb_restricted",
+      "op": "eq",
+      "value": true
+    },
+    "title": "USB storage restricted",
+    "weight": 1
+  },
+  {
+    "applies_to": [
+      "windows"
+    ],
+    "id": "B10",
+    "predicate": {
+      "key": "guest_enabled",
+      "op": "eq",
+      "value": false
+    },
+    "title": "Guest account disabled",
+    "weight": 1
+  },
+  {
+    "applies_to": [
+      "windows"
+    ],
+    "id": "B11",
+    "predicate": {
+      "key": "secure_boot",
+      "op": "eq",
+      "value": true
+    },
+    "title": "Secure Boot enabled",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B12",
+    "predicate": {
+      "key": "screen_lock_seconds",
+      "op": "lte",
+      "value": 900
+    },
+    "title": "Screen lock at most 900 seconds",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B13",
+    "predicate": {
+      "key": "password_min",
+      "op": "gte",
+      "value": 12
+    },
+    "title": "Minimum password length at least 12",
+    "weight": 1
+  },
+  {
+    "applies_to": [
+      "windows"
+    ],
+    "id": "B14",
+    "predicate": {
+      "key": "local_admin_count",
+      "op": "lte",
+      "value": 2
+    },
+    "title": "At most two local admins",
+    "weight": 1
+  },
+  {
+    "applies_to": [],
+    "id": "B15",
+    "predicate": {
+      "key": "time_sync",
+      "op": "eq",
+      "value": true
+    },
+    "title": "Time synchronization configured",
+    "weight": 1
+  }
+]

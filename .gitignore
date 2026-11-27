@@ -1,0 +1,7 @@
+tmp/
+.deck-build/
+.chart-data-*/
+~$*
+.env
+.env.*
+!.env.example

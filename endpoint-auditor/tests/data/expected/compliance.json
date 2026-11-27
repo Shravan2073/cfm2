@@ -1,0 +1,48 @@
+{
+  "assets": [
+    {
+      "asset_id": "A1",
+      "passed_weight": 15,
+      "total_weight": 15
+    },
+    {
+      "asset_id": "A2",
+      "passed_weight": 14,
+      "total_weight": 15
+    },
+    {
+      "asset_id": "A3",
+      "passed_weight": 13,
+      "total_weight": 15
+    },
+    {
+      "asset_id": "A4",
+      "passed_weight": 12,
+      "total_weight": 15
+    },
+    {
+      "asset_id": "A5",
+      "passed_weight": 11,
+      "total_weight": 15
+    },
+    {
+      "asset_id": "A6",
+      "passed_weight": 10,
+      "total_weight": 15
+    },
+    {
+      "asset_id": "A7",
+      "passed_weight": 9,
+      "total_weight": 9
+    },
+    {
+      "asset_id": "A8",
+      "passed_weight": 6,
+      "total_weight": 9
+    }
+  ],
+  "fleet": {
+    "passed_weight": 90,
+    "total_weight": 108
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "assumption_note": "Assumed reduction, not measured effectiveness.",
+    "control_id": "network-segmentation",
+    "effectiveness": 0.6,
+    "mitigates_vectors": [
+      "network"
+    ]
+  },
+  {
+    "assumption_note": "Assumed reduction, not measured effectiveness.",
+    "control_id": "enhanced-monitoring",
+    "effectiveness": 0.2,
+    "mitigates_vectors": [
+      "any"
+    ]
+  }
+]

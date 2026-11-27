@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "assumption_note": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Assumption Note",
+      "type": "string"
+    },
+    "control_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Control Id",
+      "type": "string"
+    },
+    "effectiveness": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Effectiveness",
+      "type": "number"
+    },
+    "mitigates_vectors": {
+      "items": {
+        "enum": [
+          "network",
+          "adjacent",
+          "local",
+          "physical",
+          "any"
+        ],
+        "type": "string"
+      },
+      "title": "Mitigates Vectors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "control_id",
+    "mitigates_vectors",
+    "effectiveness",
+    "assumption_note"
+  ],
+  "title": "Control",
+  "type": "object"
+}

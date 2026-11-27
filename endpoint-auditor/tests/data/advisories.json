@@ -1,0 +1,194 @@
+[
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 10.0,
+    "depends_on": [],
+    "exploitation": "active",
+    "fix_available": true,
+    "id": "ADV01",
+    "patch_min": 20,
+    "product": "alpha:browser",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "2.0",
+        "introduced": "1.0"
+      }
+    ],
+    "reboot_required": true
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 7.5,
+    "depends_on": [
+      "ADV03"
+    ],
+    "exploitation": "poc",
+    "fix_available": true,
+    "id": "ADV02",
+    "patch_min": 20,
+    "product": "alpha:browser",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "2.1",
+        "introduced": "1.0"
+      }
+    ],
+    "reboot_required": false
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 9.0,
+    "depends_on": [],
+    "exploitation": "none",
+    "fix_available": true,
+    "id": "ADV03",
+    "patch_min": 10,
+    "product": "beta:agent",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "4.1",
+        "introduced": "4.0"
+      }
+    ],
+    "reboot_required": true
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 5.0,
+    "depends_on": [],
+    "exploitation": "none",
+    "fix_available": true,
+    "id": "ADV04",
+    "patch_min": 15,
+    "product": "numeric:tool",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "1.2.0"
+      }
+    ],
+    "reboot_required": false
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 8.0,
+    "depends_on": [],
+    "exploitation": "poc",
+    "fix_available": true,
+    "id": "ADV05",
+    "patch_min": 15,
+    "product": "release:tool",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "1.0",
+        "introduced": "1.0dev0"
+      }
+    ],
+    "reboot_required": false
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 8.5,
+    "depends_on": [],
+    "exploitation": "none",
+    "fix_available": true,
+    "id": "ADV06",
+    "patch_min": 15,
+    "product": "branch:server",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "2.4.58",
+        "introduced": "2.4.0"
+      },
+      {
+        "fixed": "3.1.2",
+        "introduced": "3.0.0"
+      }
+    ],
+    "reboot_required": true
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 9.8,
+    "depends_on": [],
+    "exploitation": "active",
+    "fix_available": false,
+    "id": "ADV07",
+    "patch_min": 15,
+    "product": "legacy:daemon",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "introduced": "0"
+      }
+    ],
+    "reboot_required": false
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 6.0,
+    "depends_on": [],
+    "exploitation": "none",
+    "fix_available": true,
+    "id": "ADV08",
+    "patch_min": 15,
+    "product": "unknown:app",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "3.0"
+      }
+    ],
+    "reboot_required": false
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 4.0,
+    "depends_on": [],
+    "exploitation": "none",
+    "fix_available": false,
+    "id": "ADV09",
+    "patch_min": 15,
+    "product": "last:tool",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "introduced": "1.0",
+        "last_affected": "2.0"
+      }
+    ],
+    "reboot_required": false
+  },
+  {
+    "aliases": [],
+    "attack_vector": "network",
+    "cvss": 10.0,
+    "depends_on": [],
+    "exploitation": "active",
+    "fix_available": true,
+    "id": "ADV10",
+    "patch_min": 15,
+    "product": "absent:product",
+    "product_aliases": [],
+    "ranges": [
+      {
+        "fixed": "99.0"
+      }
+    ],
+    "reboot_required": true
+  }
+]

@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "AffectedRange": {
+      "additionalProperties": false,
+      "properties": {
+        "fixed": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixed"
+        },
+        "introduced": {
+          "default": "0",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Introduced",
+          "type": "string"
+        },
+        "last_affected": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Affected"
+        }
+      },
+      "title": "AffectedRange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "aliases": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 200000,
+      "title": "Aliases",
+      "type": "array"
+    },
+    "attack_vector": {
+      "enum": [
+        "network",
+        "adjacent",
+        "local",
+        "physical"
+      ],
+      "title": "Attack Vector",
+      "type": "string"
+    },
+    "cvss": {
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Cvss",
+      "type": "number"
+    },
+    "depends_on": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 200000,
+      "title": "Depends On",
+      "type": "array"
+    },
+    "exploitation": {
+      "enum": [
+        "none",
+        "poc",
+        "active"
+      ],
+      "title": "Exploitation",
+      "type": "string"
+    },
+    "fix_available": {
+      "title": "Fix Available",
+      "type": "boolean"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "patch_min": {
+      "default": 15,
+      "maximum": 100000,
+      "minimum": 1,
+      "title": "Patch Min",
+      "type": "integer"
+    },
+    "product": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Product",
+      "type": "string"
+    },
+    "product_aliases": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 200000,
+      "title": "Product Aliases",
+      "type": "array"
+    },
+    "ranges": {
+      "items": {
+        "$ref": "#/$defs/AffectedRange"
+      },
+      "maxItems": 200000,
+      "minItems": 1,
+      "title": "Ranges",
+      "type": "array"
+    },
+    "reboot_required": {
+      "title": "Reboot Required",
+      "type": "boolean"
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Severity"
+    }
+  },
+  "required": [
+    "id",
+    "product",
+    "ranges",
+    "cvss",
+    "exploitation",
+    "attack_vector",
+    "reboot_required",
+    "fix_available"
+  ],
+  "title": "Advisory",
+  "type": "object"
+}

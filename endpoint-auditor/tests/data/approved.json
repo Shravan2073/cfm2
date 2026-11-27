@@ -1,0 +1,121 @@
+{
+  "allow_hashes": [
+    {
+      "name": "alpha:browser",
+      "sha256": "6707e9a39972ea5f8341d47874b09accb7e61364a8a57dc2fd5c1ca3f65f8453"
+    },
+    {
+      "name": "beta:agent",
+      "sha256": "8db2ae46bd62c049cd94424d683058738e0783e1476b5c4df4e4bdb1c019d6bf"
+    },
+    {
+      "name": "alpha:browser",
+      "sha256": "a041ab86a00d9b0fa60a7d1b1fd2eb79026d3676fa8b8ac9f7c6e0dd1350db7d"
+    },
+    {
+      "name": "numeric:tool",
+      "sha256": "c4facb2d0cde606ec837975b8e62b7acdca9c4d82bcc331bb48b245503f0ff66"
+    },
+    {
+      "name": "numeric:tool",
+      "sha256": "628d727f365eace01ea0616279bc210366b3390d8832e1950e8f231114e0a673"
+    },
+    {
+      "name": "release:tool",
+      "sha256": "38e26ad23480b0558af37b63aff28d20a1d91db5894ed1cd5f3b7c91a4bffd30"
+    },
+    {
+      "name": "branch:server",
+      "sha256": "ccb2a90cd684597286282e0c163cf4a4d759654b2110795b6cf2da7e3b53ab55"
+    },
+    {
+      "name": "branch:server",
+      "sha256": "2682db596fb3337f55c93b179d8f2480bc2ab217b8902cc46c12c28fa17bce9c"
+    },
+    {
+      "name": "branch:server",
+      "sha256": "5ce52bbffc0424efbbbd0b2fbf13cff3934c4f084b6be93fc23361252286b914"
+    },
+    {
+      "name": "legacy:daemon",
+      "sha256": "3410dbd948776272c7c2bec5477716f7be9febd47312073415c5e132fca54fa5"
+    },
+    {
+      "name": "unknown:app",
+      "sha256": "587396b065adbf7c2696d5e53a8311af876895746893e6666254cd2f438ac628"
+    },
+    {
+      "name": "last:tool",
+      "sha256": "9ec35bd98fa39f153eef2347362cda58c0b017e17c90f36e48f44c44a5ada45b"
+    },
+    {
+      "name": "alpha:browser",
+      "sha256": "d06b1ac57752eb2d6441c957d6d1b4320dfa08e3ec84a66e9a4d3152a40d66b1"
+    },
+    {
+      "name": "branch:server",
+      "sha256": "73b07cbd6dcbaab9f786b014e06ce719482dfd5eebca50e7c923a61196a4a007"
+    }
+  ],
+  "deny": [
+    {
+      "id": "deny-P51",
+      "sha256": "ead5f2d2bb4c0256d6d4463762b8d0ebe628ad6d3bff2936ac2194d0cac22c67"
+    },
+    {
+      "id": "deny-P52",
+      "sha256": "11d5b4b30a98b68d1a0763476a9619e4c7a1611e8d1d2ad6de9d4710f1a1f6e9"
+    },
+    {
+      "id": "deny-P53",
+      "sha256": "c7a702a82ca48454b21df78afb8d950860bc880180379fdacad03785b4232a27"
+    }
+  ],
+  "paths": [
+    {
+      "os": "windows",
+      "pattern": "C:\\Program Files\\Trusted\\*"
+    },
+    {
+      "os": "linux",
+      "pattern": "/usr/bin/*"
+    },
+    {
+      "os": "windows",
+      "pattern": "C:\\tools\\*"
+    },
+    {
+      "os": "windows",
+      "pattern": "C:\\Windows\\Tasks\\*"
+    },
+    {
+      "os": "linux",
+      "pattern": "/tmp/approved/*"
+    }
+  ],
+  "pinned": [
+    {
+      "path": "C:\\Program Files\\Trusted\\pinned31.exe",
+      "sha256": "63cd93e590b5665cd8fbd3c5b7a20808b36a9ef181d32d59a230e8b69789e230"
+    },
+    {
+      "path": "C:\\Program Files\\Trusted\\pinned32.exe",
+      "sha256": "200536936f32f9e9fcf7f50f2b353b34fe959f2574764be3cdd385edb9d54968"
+    },
+    {
+      "path": "/usr/bin/pinned33",
+      "sha256": "a83d40053a95e76ef213a4c7deab7399b4936ed6b7d9e06f1ea92a30d66d72f7"
+    },
+    {
+      "path": "/usr/bin/pinned34",
+      "sha256": "a6b9f08e34fa68ed705db3fcd0eb5897ef43afd321b9981b48752f997ab86410"
+    }
+  ],
+  "publishers": [
+    {
+      "min_version": "10.0",
+      "name": "Microsoft Corporation",
+      "require_valid_sig": true
+    }
+  ]
+}

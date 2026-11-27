@@ -1,0 +1,52 @@
+[
+  {
+    "advisory_id": "ADV01",
+    "asset_id": "A1",
+    "case_id": "P01"
+  },
+  {
+    "advisory_id": "ADV02",
+    "asset_id": "A1",
+    "case_id": "P01"
+  },
+  {
+    "advisory_id": "ADV03",
+    "asset_id": "A1",
+    "case_id": "P02"
+  },
+  {
+    "advisory_id": "ADV02",
+    "asset_id": "A2",
+    "case_id": "P03"
+  },
+  {
+    "advisory_id": "ADV04",
+    "asset_id": "A3",
+    "case_id": "P05"
+  },
+  {
+    "advisory_id": "ADV05",
+    "asset_id": "A4",
+    "case_id": "P06"
+  },
+  {
+    "advisory_id": "ADV06",
+    "asset_id": "A5",
+    "case_id": "P07"
+  },
+  {
+    "advisory_id": "ADV06",
+    "asset_id": "A6",
+    "case_id": "P08"
+  },
+  {
+    "advisory_id": "ADV07",
+    "asset_id": "A8",
+    "case_id": "P10"
+  },
+  {
+    "advisory_id": "ADV09",
+    "asset_id": "A2",
+    "case_id": "P12"
+  }
+]

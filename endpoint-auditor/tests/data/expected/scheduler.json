@@ -1,0 +1,31 @@
+{
+  "actions": [
+    {
+      "action_id": "S1",
+      "cvss": 10,
+      "duration": 6,
+      "value": 12
+    },
+    {
+      "action_id": "S2",
+      "cvss": 9,
+      "duration": 5,
+      "value": 9
+    },
+    {
+      "action_id": "S3",
+      "cvss": 9,
+      "duration": 5,
+      "value": 9
+    }
+  ],
+  "capacity_min": 10,
+  "density_greedy_value": 12,
+  "optimal_actions": [
+    "S2",
+    "S3"
+  ],
+  "optimal_value": 18,
+  "reboot_min": 0,
+  "severity_greedy_value": 12
+}

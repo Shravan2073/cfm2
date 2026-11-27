@@ -1,0 +1,482 @@
+[
+  {
+    "asset_id": "A1",
+    "name": "alpha:browser",
+    "path": "C:\\Program Files\\Alpha\\browser.exe",
+    "sha256": "6707e9a39972ea5f8341d47874b09accb7e61364a8a57dc2fd5c1ca3f65f8453",
+    "signer": "",
+    "version": "1.9"
+  },
+  {
+    "asset_id": "A1",
+    "name": "beta:agent",
+    "path": "C:\\Program Files\\Beta\\agent.exe",
+    "sha256": "8db2ae46bd62c049cd94424d683058738e0783e1476b5c4df4e4bdb1c019d6bf",
+    "signer": "",
+    "version": "4.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "alpha:browser",
+    "path": "C:\\Program Files\\Alpha\\browser.exe",
+    "sha256": "a041ab86a00d9b0fa60a7d1b1fd2eb79026d3676fa8b8ac9f7c6e0dd1350db7d",
+    "signer": "",
+    "version": "2.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "numeric:tool",
+    "path": "C:\\Program Files\\Numeric\\tool.exe",
+    "sha256": "c4facb2d0cde606ec837975b8e62b7acdca9c4d82bcc331bb48b245503f0ff66",
+    "signer": "",
+    "version": "1.2"
+  },
+  {
+    "asset_id": "A3",
+    "name": "numeric:tool",
+    "path": "C:\\Program Files\\Numeric\\tool.exe",
+    "sha256": "628d727f365eace01ea0616279bc210366b3390d8832e1950e8f231114e0a673",
+    "signer": "",
+    "version": "1.1.9"
+  },
+  {
+    "asset_id": "A4",
+    "name": "release:tool",
+    "path": "C:\\Program Files\\Release\\tool.exe",
+    "sha256": "38e26ad23480b0558af37b63aff28d20a1d91db5894ed1cd5f3b7c91a4bffd30",
+    "signer": "",
+    "version": "1.0rc1"
+  },
+  {
+    "asset_id": "A5",
+    "name": "branch:server",
+    "path": "C:\\Program Files\\Branch\\server.exe",
+    "sha256": "ccb2a90cd684597286282e0c163cf4a4d759654b2110795b6cf2da7e3b53ab55",
+    "signer": "",
+    "version": "2.4.57"
+  },
+  {
+    "asset_id": "A6",
+    "name": "branch:server",
+    "path": "C:\\Program Files\\Branch\\server.exe",
+    "sha256": "2682db596fb3337f55c93b179d8f2480bc2ab217b8902cc46c12c28fa17bce9c",
+    "signer": "",
+    "version": "3.1.1"
+  },
+  {
+    "asset_id": "A7",
+    "name": "branch:server",
+    "path": "/usr/bin/branch",
+    "sha256": "5ce52bbffc0424efbbbd0b2fbf13cff3934c4f084b6be93fc23361252286b914",
+    "signer": "",
+    "version": "2.4.58"
+  },
+  {
+    "asset_id": "A8",
+    "name": "legacy:daemon",
+    "path": "/usr/bin/legacy",
+    "sha256": "3410dbd948776272c7c2bec5477716f7be9febd47312073415c5e132fca54fa5",
+    "signer": "",
+    "version": "5.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "unknown:app",
+    "path": "C:\\Program Files\\Unknown\\app.exe",
+    "sha256": "587396b065adbf7c2696d5e53a8311af876895746893e6666254cd2f438ac628",
+    "signer": "",
+    "version": "???"
+  },
+  {
+    "asset_id": "A2",
+    "name": "last:tool",
+    "path": "C:\\Program Files\\Last\\tool.exe",
+    "sha256": "9ec35bd98fa39f153eef2347362cda58c0b017e17c90f36e48f44c44a5ada45b",
+    "signer": "",
+    "version": "2.0"
+  },
+  {
+    "asset_id": "A3",
+    "name": "alpha:browser",
+    "path": "C:\\Users\\Alice\\Downloads\\browser.exe",
+    "sha256": "d06b1ac57752eb2d6441c957d6d1b4320dfa08e3ec84a66e9a4d3152a40d66b1",
+    "signer": "",
+    "version": "2.1"
+  },
+  {
+    "asset_id": "A4",
+    "name": "branch:server",
+    "path": "C:\\ProgramData\\Branch\\server.exe",
+    "sha256": "73b07cbd6dcbaab9f786b014e06ce719482dfd5eebca50e7c923a61196a4a007",
+    "signer": "",
+    "version": "3.1.2"
+  },
+  {
+    "asset_id": "A1",
+    "name": "pub15",
+    "path": "C:\\Vendor\\pub15.exe",
+    "sha256": "8e881f970418e611db2961a332e841e4cb7b358f37005cab8db73748b2016441",
+    "signer": "Microsoft Corporation",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "pub16",
+    "path": "C:\\Vendor\\pub16.exe",
+    "sha256": "07d3c80de5c831f9be519332164df43518d89609c00aba106d2161c92ca474d5",
+    "signer": "Microsoft Corp.",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A3",
+    "name": "pub17",
+    "path": "C:\\Vendor\\pub17.exe",
+    "sha256": "afa026efff1c458c19c5ae25155f912042898db84d12162747685647ff2dc47d",
+    "signer": " MICROSOFT   INC. ",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A4",
+    "name": "pub18",
+    "path": "C:\\Vendor\\pub18.exe",
+    "sha256": "212e4d334ce943fdeeddabe86e6654af2d3c7d50e44dec07e9bb860b364e8af9",
+    "signer": "Microsoft LLC",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A5",
+    "name": "pub19",
+    "path": "C:\\Vendor\\pub19.exe",
+    "sha256": "b7e9260ea14db1fa5e729522bb742eadc059cda9b38f2d53bd223df1cd540ddf",
+    "signer": "Microsoft Ltd",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A6",
+    "name": "pub20",
+    "path": "C:\\Vendor\\pub20.exe",
+    "sha256": "ae480339b19031e6975ef2a76525b0a4958043f194213d2663d7a2aebc6ddda2",
+    "signer": "Microsoft GmbH",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A7",
+    "name": "pub21",
+    "path": "/opt/vendor/pub21",
+    "sha256": "be2ed520358abc58ba499922c487025b7b697bbb6886f8bb4b4467a621d18b11",
+    "signer": "Microsoft",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A8",
+    "name": "pub22",
+    "path": "/opt/vendor/pub22",
+    "sha256": "ced20701a5592f015cb3f496d88c66146346617f59f597d5a1307a5a4cfb5413",
+    "signer": "Microsoft",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "pub23",
+    "path": "C:\\Vendor\\pub23.exe",
+    "sha256": "71b2b251dc49b8b5a4f72f5df110fe40e4e2c1b9a13865dd627fe5c4ea55349c",
+    "signer": "Microsoft Inc",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "pub24",
+    "path": "C:\\Vendor\\pub24.exe",
+    "sha256": "123113dbe4009a13a1da515051cba4aea2d851648248765be1a98cc9034b7f35",
+    "signer": "Microsoft",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "path25",
+    "path": "C:\\Program Files\\Trusted\\path25.exe",
+    "sha256": "1d595e3c1e29d6f372c05ed41c841d6c81f8bd62f79728b2a91d816039836d65",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "path26",
+    "path": "C:\\Program Files\\Trusted\\path26.exe",
+    "sha256": "6a3477bfd810c8760c0653ff4fc4ccc9efca0e9df23788f5ddba379b05e2f60e",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A3",
+    "name": "path27",
+    "path": "C:\\Program Files\\Trusted\\path27.exe",
+    "sha256": "467c8297aa31fa831a9578b43d584a6228fb3b0b737d24da48ff6853d3518f58",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A4",
+    "name": "path28",
+    "path": "C:\\Program Files\\Trusted\\path28.exe",
+    "sha256": "1482b0d85883f7cdc1e70d7a8115be1aa873dd57cc06594664ae06f70002eee0",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A7",
+    "name": "path29",
+    "path": "/usr/bin/path29",
+    "sha256": "d1e8a82d426988b81e143e8b3a4ca7a0a545cc1e3832fdc5ffc2bd4f9e6b9e78",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A8",
+    "name": "path30",
+    "path": "/usr/bin/path30",
+    "sha256": "bc6fe0099e4134bec2f67355bc4e7bbab3c6c51360508c673f7ef8af1fc28ed5",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "pinned31",
+    "path": "C:\\Program Files\\Trusted\\pinned31.exe",
+    "sha256": "a494ec10d829fc6e03ac331628fa8aaac3d96a7339f1908a182677c463b7c1f3",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "pinned32",
+    "path": "C:\\Program Files\\Trusted\\pinned32.exe",
+    "sha256": "3f3d9b118f956d39da7be36362989f3e67dd768dbb6be0d49d7e2b504f2f6bba",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A7",
+    "name": "pinned33",
+    "path": "/usr/bin/pinned33",
+    "sha256": "ea5b9c24065467dc9b91c5ca895b8e492cb9a6b7ca5ff18a950ae06a2385a87a",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A8",
+    "name": "pinned34",
+    "path": "/usr/bin/pinned34",
+    "sha256": "da0e815cc790b5604d5cb64202f35e78356be56d85c28278507ad8dc0bcf3935",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "look35",
+    "path": "C:\\Users\\Alice\\Downloads\\look35.exe",
+    "sha256": "26c713b72ca20deee6ec69f9d878423af66ec878ab7e1de0a98ce78c8e808b7d",
+    "signer": "Micr0soft",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "look36",
+    "path": "C:\\Users\\Alice\\Downloads\\look36.exe",
+    "sha256": "3104dd1a236c2743687246050bf0632f351fc754d8cee58a7109b925ed3968aa",
+    "signer": "Micros\u043eft",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A3",
+    "name": "look37",
+    "path": "C:\\Users\\Alice\\Downloads\\look37.exe",
+    "sha256": "5ee7a86d9697eec97ebbff2a31a2d6d737d7be08f727ef56664f8aaa76dd3586",
+    "signer": "Microsoft Evil Corp.",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A4",
+    "name": "look38",
+    "path": "C:\\Users\\Alice\\Downloads\\look38.exe",
+    "sha256": "61799a6ee637b6df2d6d577a6f3084d2eecc432e390001ea15c67d6e0ee6459b",
+    "signer": "Microsoftish",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A5",
+    "name": "unsigned39",
+    "path": "C:\\Users\\Alice\\unsigned39.exe",
+    "sha256": "6c68d85d4fb83f1d90ed31d866d1ad34264c11ac8d47b6e46117a332d6316b47",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A6",
+    "name": "unsigned40",
+    "path": "C:\\Users\\Alice\\unsigned40.exe",
+    "sha256": "f81798868fb4965aac4137b1b6d3c5135585fd69be39e7d8174f436d310e1f06",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A7",
+    "name": "unsigned41",
+    "path": "/opt/unsigned41",
+    "sha256": "fc21584a8ecdf669493b1da1dcb40338742e2d44c7b1667460fc8d4560e5717a",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A8",
+    "name": "unsigned42",
+    "path": "/opt/unsigned42",
+    "sha256": "2ca5ab1ef2eddb750baea73b6b0285d55cd64fc6c986ef589744de0897ad5b69",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "unknown43",
+    "path": "C:\\Users\\Alice\\Downloads\\unknown43.exe",
+    "sha256": "54ba58b89492c0fe77c8ce102642b2e9877bd13d86a6795df9c0cc8128ff30d9",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "unknown44",
+    "path": "C:\\Windows\\Temp\\unknown44.exe",
+    "sha256": "a15713e57da79bafb7e1f027851fd85e761aff7a34a2942d943ef4f09ec748f9",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A3",
+    "name": "unknown45",
+    "path": "C:\\Users\\Alice\\AppData\\Local\\unknown45.exe",
+    "sha256": "6571566b395c369b9dfca7686cde7f4b2d20aea9cdb071cd277353be65844c01",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A4",
+    "name": "unknown46",
+    "path": "C:\\Users\\Alice\\AppData\\Roaming\\unknown46.exe",
+    "sha256": "cfdf1cb684f6ca4c832e10a12b52f05a98187d6c78ddcdb8e0d99a348c8a8b09",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A5",
+    "name": "unknown47",
+    "path": "C:\\ProgramData\\unknown47.exe",
+    "sha256": "173694bcdd758d2e525f033eae208389f62f1d4fed0e72e1f96ea170a3ef646b",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "writable48",
+    "path": "C:\\tools\\writable48.exe",
+    "sha256": "df6f2fbf56ce02341e05fb066b9457b2a5284f97b5b6655dd2313ed13db750d0",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "writable49",
+    "path": "C:\\Windows\\Tasks\\writable49.exe",
+    "sha256": "22f0effb55e45b3f28f66f21278a994c7bf55edd62932f6f0624780183478e34",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A7",
+    "name": "writable50",
+    "path": "/tmp/approved/writable50",
+    "sha256": "18793c9759013a290f49135973be4f55c0e236c0780b4bbca6d5a68b29577c5c",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A3",
+    "name": "denied51",
+    "path": "C:\\Program Files\\Trusted\\denied51.exe",
+    "sha256": "ead5f2d2bb4c0256d6d4463762b8d0ebe628ad6d3bff2936ac2194d0cac22c67",
+    "signer": "Microsoft",
+    "version": "10.0"
+  },
+  {
+    "asset_id": "A4",
+    "name": "denied52",
+    "path": "C:\\Program Files\\Trusted\\denied52.exe",
+    "sha256": "11d5b4b30a98b68d1a0763476a9619e4c7a1611e8d1d2ad6de9d4710f1a1f6e9",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A8",
+    "name": "denied53",
+    "path": "/usr/bin/denied53",
+    "sha256": "c7a702a82ca48454b21df78afb8d950860bc880180379fdacad03785b4232a27",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A5",
+    "name": "normal54",
+    "path": "C:/PROGRA~1/TrUsTeD/./NORMAL54.EXE",
+    "sha256": "96263ae00ff414a8040e84f9fca04e838bfe36a09b3443c05a044a62b3ef48d7",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A6",
+    "name": "normal55",
+    "path": "C:\\Program Files\\..\\Users\\Alice\\normal55.exe",
+    "sha256": "fb59b3f6eadf3574c51e1714ccdd39382aad83f3a434e91785d5f0f53292fb95",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A1",
+    "name": "normal56",
+    "path": "C:\\..\\Program Files\\Trusted\\normal56.exe",
+    "sha256": "394fc46edb565173da60cbd3cfd2fc35eef76cd22ce3cb05637297b2542cf218",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A2",
+    "name": "unknown57",
+    "path": "D:\\Other\\unknown57.exe",
+    "sha256": "d6e83ee16f01cbf7b07e64be4ee5f75d7798e836be1c49d0e82c421e7cb6147b",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A3",
+    "name": "unknown58",
+    "path": "C:\\Unlisted\\unknown58.exe",
+    "sha256": "735715085f998e634cd9da836b513bf6308b5488f7b740893b88e023063ca31d",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A7",
+    "name": "unknown59",
+    "path": "/opt/unlisted59",
+    "sha256": "7eba9c001135ce55a322aa57f2bb7926a5522806cdd6e4a9d3a76697b2f5f401",
+    "signer": "",
+    "version": "1.0"
+  },
+  {
+    "asset_id": "A8",
+    "name": "unknown60",
+    "path": "/opt/unlisted60",
+    "sha256": "1250dc0eede5b369f79ea76cff3a528c543a70feb3d88efde500a3f669e38736",
+    "signer": "",
+    "version": "1.0"
+  }
+]

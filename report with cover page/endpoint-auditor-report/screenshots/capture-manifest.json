@@ -1,0 +1,31 @@
+{
+  "captured_at": "2026-11-27T05:18:34.700Z",
+  "source_url": "http://127.0.0.1:8765",
+  "browser": "Google Chrome (Playwright)",
+  "desktop_viewport": "1440x1100",
+  "mobile_viewport": "390x844",
+  "source": "reference",
+  "as_of": "2026-12-01",
+  "counts": {
+    "assets": 8,
+    "inventory": 60,
+    "findings": 10,
+    "proposals": 7
+  },
+  "screenshots": [
+    "01-fleet-overview.png",
+    "02-endpoints.png",
+    "03-application-control.png",
+    "04-vulnerabilities.png",
+    "05-finding-evidence.png",
+    "06-patch-proposals.png",
+    "07-baseline-audit.png",
+    "08-reports-export.png",
+    "09-import-dataset.png",
+    "10-import-validation.png",
+    "11-mobile-view.png",
+    "12-engine-status.png"
+  ],
+  "page_errors": [],
+  "validation_example": "Intentional invalid SHA-256 in a copy of the input bundle; source dataset unchanged."
+}

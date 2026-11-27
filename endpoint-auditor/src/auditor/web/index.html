@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1317">
+  <meta name="description" content="An evidence-first workspace for endpoint compliance, vulnerabilities and patch planning.">
+  <title>Fleet overview · Endpoint Auditor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to workspace</a>
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="#overview"><span class="brand-mark" data-icon="shield"></span><span>endpoint<span class="brand-sub">COMPLIANCE AUDITOR</span></span></a>
+    <div class="workspace-switch"><span class="workspace-avatar">E</span><span>Security workspace<small>Local environment</small></span><span data-icon="chevrons"></span></div>
+    <span class="nav-label">WORKSPACE</span>
+    <nav id="navigation"></nav>
+    <div class="sidebar-bottom">
+      <div class="engine-card"><span class="engine-icon" data-icon="activity"></span><strong>Evidence, first.</strong><p>Live matching. Transparent<br>validation. No black boxes.</p><button class="text-button" data-action="engine">View engine status <span data-icon="external"></span></button></div>
+      <button class="sidebar-help" data-action="help"><span data-icon="help"></span>Quick start &amp; methodology</button>
+      <div class="sidebar-footer"><span class="status-dot"></span>Runs locally on your machine<span>v0.1</span></div>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" data-action="menu" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-title">Fleet overview</strong></div>
+      <div class="topbar-actions"><div class="global-search"><span data-icon="search"></span><input id="global-search" aria-label="Search current workspace" placeholder="Search your workspace…"><kbd>/</kbd></div><button class="icon-button notification-button" data-action="engine" aria-label="View engine status"><span data-icon="bell"></span><i></i></button><span class="topbar-divider"></span><button class="avatar" data-action="help" aria-label="Local security analyst">SA</button></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="app"><div class="loading-state"><span class="loading-spinner"></span>Connecting to your local workspace…</div></div>
+      <footer class="page-footer"><span><span data-icon="shield"></span> Built for clarity. Backed by evidence.</span><span id="footer-source">Endpoint Compliance Auditor</span></footer>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

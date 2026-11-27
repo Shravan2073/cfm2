@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "endpoint-compliance-auditor"
+version = "0.1.0"
+description = "Deterministic endpoint policy, vulnerability and remediation auditing"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2"]
+
+[project.scripts]
+auditor = "auditor.cli:main"
+
+[project.optional-dependencies]
+solver = ["ortools"]
+dev = ["pytest", "hypothesis", "packaging", "mypy", "ruff", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+auditor = ["web/*.html", "web/*.css", "web/*.js", "web/*.svg"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests/data/gen_fixtures.py", "tools"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

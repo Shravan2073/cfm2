@@ -1,0 +1,371 @@
+[
+  {
+    "case_id": "P01",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P02",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P03",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P04",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P05",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P06",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P07",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P08",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P09",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P10",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P11",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P12",
+    "decision": "ALLOW",
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P13",
+    "decision": "ALLOW",
+    "findings": [
+      "ALLOWED_FROM_WRITABLE_LOCATION"
+    ],
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P14",
+    "decision": "ALLOW",
+    "findings": [
+      "ALLOWED_FROM_WRITABLE_LOCATION"
+    ],
+    "reason_code": "HASH_ALLOW",
+    "rule_id_class": "hash"
+  },
+  {
+    "case_id": "P15",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P16",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P17",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P18",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P19",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P20",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P21",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P22",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P23",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P24",
+    "decision": "ALLOW",
+    "reason_code": "PUBLISHER_ALLOW",
+    "rule_id_class": "publisher"
+  },
+  {
+    "case_id": "P25",
+    "decision": "ALLOW",
+    "reason_code": "PATH_ALLOW",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P26",
+    "decision": "ALLOW",
+    "reason_code": "PATH_ALLOW",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P27",
+    "decision": "ALLOW",
+    "reason_code": "PATH_ALLOW",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P28",
+    "decision": "ALLOW",
+    "reason_code": "PATH_ALLOW",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P29",
+    "decision": "ALLOW",
+    "reason_code": "PATH_ALLOW",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P30",
+    "decision": "ALLOW",
+    "reason_code": "PATH_ALLOW",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P31",
+    "decision": "DENY",
+    "reason_code": "HASH_MISMATCH_TAMPER",
+    "rule_id_class": "pinned"
+  },
+  {
+    "case_id": "P32",
+    "decision": "DENY",
+    "reason_code": "HASH_MISMATCH_TAMPER",
+    "rule_id_class": "pinned"
+  },
+  {
+    "case_id": "P33",
+    "decision": "DENY",
+    "reason_code": "HASH_MISMATCH_TAMPER",
+    "rule_id_class": "pinned"
+  },
+  {
+    "case_id": "P34",
+    "decision": "DENY",
+    "reason_code": "HASH_MISMATCH_TAMPER",
+    "rule_id_class": "pinned"
+  },
+  {
+    "case_id": "P35",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P36",
+    "decision": "DENY",
+    "flags": [
+      "CONFUSABLE_PUBLISHER"
+    ],
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P37",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P38",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P39",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P40",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P41",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P42",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P43",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P44",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P45",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P46",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P47",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P48",
+    "decision": "DENY",
+    "reason_code": "PATH_RULE_IN_WRITABLE_DIR",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P49",
+    "decision": "DENY",
+    "reason_code": "PATH_RULE_IN_WRITABLE_DIR",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P50",
+    "decision": "DENY",
+    "reason_code": "PATH_RULE_IN_WRITABLE_DIR",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P51",
+    "decision": "DENY",
+    "reason_code": "EXPLICIT_DENY",
+    "rule_id_class": "deny"
+  },
+  {
+    "case_id": "P52",
+    "decision": "DENY",
+    "reason_code": "EXPLICIT_DENY",
+    "rule_id_class": "deny"
+  },
+  {
+    "case_id": "P53",
+    "decision": "DENY",
+    "reason_code": "EXPLICIT_DENY",
+    "rule_id_class": "deny"
+  },
+  {
+    "case_id": "P54",
+    "decision": "ALLOW",
+    "reason_code": "PATH_ALLOW",
+    "rule_id_class": "path"
+  },
+  {
+    "case_id": "P55",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P56",
+    "decision": "DENY",
+    "reason_code": "PATH_UNRESOLVABLE",
+    "rule_id_class": "path-invalid"
+  },
+  {
+    "case_id": "P57",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P58",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P59",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  },
+  {
+    "case_id": "P60",
+    "decision": "DENY",
+    "reason_code": "NO_MATCHING_RULE",
+    "rule_id_class": "default"
+  }
+]

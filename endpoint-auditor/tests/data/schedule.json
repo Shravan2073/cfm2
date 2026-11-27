@@ -1,0 +1,12 @@
+[
+  {
+    "capacity_min": 40,
+    "start_day": 5,
+    "window_id": "W1"
+  },
+  {
+    "capacity_min": 60,
+    "start_day": 35,
+    "window_id": "W2"
+  }
+]

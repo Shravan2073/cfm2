@@ -1,0 +1,67 @@
+<div id="endpoint-flowchart">
+  <style>
+    #endpoint-flowchart {color:var(--foreground);display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.5)}
+    #endpoint-flowchart .stage {width:min(100%,460px);margin-inline:auto;text-align:center}
+    #endpoint-flowchart .arrow {text-align:center;color:var(--muted-foreground)}
+    #endpoint-flowchart .branches {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:calc(var(--font-size-base)*.75)}
+    #endpoint-flowchart .branch {display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.5);text-align:center}
+    #endpoint-flowchart .detail {min-height:3em;margin-top:calc(var(--font-size-base)*.5)}
+    #endpoint-flowchart .pending {margin-top:calc(var(--font-size-base)*.5);color:var(--muted-foreground)}
+  </style>
+  <h2>Endpoint auditor · implementation flow</h2>
+  <div class="text-small text-muted">Select a stage for its implementation details.</div>
+  <div class="stage"><button class="btn btn-block" data-step="inputs">JSON files / browser import<br><span class="text-small">Inventory + assets + advisories + policy + checklist + windows</span></button></div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <div class="stage"><button class="btn btn-block" data-step="api">cli.py · Local HTTP server<br><span class="text-small">GET /api/data · POST /api/match</span></button></div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <div class="stage"><button class="btn btn-block" data-step="validate">models.py · Validate JSON<br><span class="text-small">Strict Pydantic types + cross-record checks</span></button></div>
+  <div class="arrow text-small">↓ valid input · invalid import → HTTP 422</div>
+  <div class="stage"><button class="btn btn-block" data-step="index">vulnmatch.py · Index advisories<br><span class="text-small">Normalize product names → resolve aliases → product lookup</span></button></div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <div class="stage"><button class="btn btn-block" data-step="version">versions.py · Compare installed version<br><span class="text-small">introduced ≤ installed &lt; fixed</span></button></div>
+  <div class="arrow text-small">↓ affected-range evaluation</div>
+  <div class="branches">
+    <div class="branch"><span class="text-small">Cannot parse</span><div class="arrow" aria-hidden="true">↓</div><button class="btn btn-block" data-step="unknown">UNKNOWN_VERSION</button></div>
+    <div class="branch"><span class="text-small">Affected, no branch fix</span><div class="arrow" aria-hidden="true">↓</div><button class="btn btn-block" data-step="nofix">NO_FIX finding</button></div>
+    <div class="branch"><span class="text-small">Affected, fix exists</span><div class="arrow" aria-hidden="true">↓</div><button class="btn btn-block" data-step="patch">PATCH_AVAILABLE<br>+ patch proposal</button></div>
+  </div>
+  <div class="arrow text-small">↓ collect results · unaffected software produces no finding</div>
+  <div class="stage"><button class="btn btn-block" data-step="result">Deterministic JSON response<br><span class="text-small">Stable IDs · Evidence · Sorted results · Input errors</span></button></div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <div class="stage"><button class="btn btn-block" data-step="ui">web/app.js · Render dashboard<br><span class="text-small">Search → filter → inspect evidence → export JSON / CSV / print</span></button></div>
+  <div class="detail text-small" aria-live="polite" id="endpoint-flow-detail">Select any stage to inspect the code behind it.</div>
+  <hr>
+  <div class="pending text-small">Reference fixtures → policy decisions and compliance scores in the dashboard.<br>Pending: live policy evaluation, baseline scoring, risk scoring and optimized scheduling.</div>
+  <script>
+    (()=>{
+      const root=document.getElementById('endpoint-flowchart');
+      const detail=root.querySelector('#endpoint-flow-detail');
+      const descriptions={
+        inputs:'Input bundle: inventory, assets, approved, advisories, checklist and schedule; controls are optional for imports. The app consumes supplied data rather than scanning machines.',
+        api:'cli.py uses Python HTTPServer bound to 127.0.0.1:8765. GET returns startup results; POST validates and computes results for an imported JSON bundle.',
+        validate:'models.py rejects unknown fields, invalid hashes, duplicate installs, missing asset/window references and advisory dependency cycles. Invalid imported bundles receive HTTP 422.',
+        index:'vulnmatch.py applies Unicode NFKC, casefolding and whitespace normalization. Explicit aliases map to canonical products; a product index narrows candidate advisories.',
+        version:'versions.py parses release numbers, epochs and supported suffixes. Fixed boundaries are exclusive; last_affected boundaries are inclusive. Invalid advisory ranges become input errors.',
+        unknown:'An unparseable installed version produces UNKNOWN_VERSION entries for its candidate advisories instead of being treated as safe.',
+        nofix:'The matcher records an affected installation as NO_FIX when the relevant branch has no fixed boundary or the advisory declares no fix available.',
+        patch:'vulnmatch.py groups patchable advisories per installation, chooses the highest required fixed version, and combines reboot flags and dependencies. Conflicting durations produce an input error instead of a proposal.',
+        result:'The engine returns findings, proposals, unknown_versions and input_errors in explicit sorted order. IDs derive from stable hashes; evidence records the match and version boundaries.',
+        ui:'Plain JavaScript fetches JSON and renders the current workspace. Search, endpoint filters, evidence dialogs and JSON/CSV/print exports run in the browser.'
+      };
+      function select(key){
+        if(!descriptions[key]) return;
+        detail.textContent=descriptions[key];
+        root.querySelectorAll('[data-step]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.step===key)));
+      }
+      root.querySelectorAll('[data-step]').forEach(button=>{
+        button.type='button';button.setAttribute('aria-pressed','false');
+        button.addEventListener('click',()=>{
+          select(button.dataset.step);
+          if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{stage:button.dataset.step},privateContent:null}).catch(()=>{});
+        });
+      });
+      select(window.openai?.widgetState?.modelContent?.stage);
+      window.addEventListener('openai:set_globals',event=>select(event.detail?.globals?.widgetState?.modelContent?.stage));
+    })();
+  </script>
+</div>

@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "config": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "maxLength": 128,
+        "minLength": 1
+      },
+      "title": "Config",
+      "type": "object"
+    },
+    "criticality": {
+      "default": 2,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Criticality",
+      "type": "integer"
+    },
+    "hostname": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Hostname",
+      "type": "string"
+    },
+    "os": {
+      "enum": [
+        "windows",
+        "linux"
+      ],
+      "title": "Os",
+      "type": "string"
+    },
+    "reboot_min": {
+      "default": 10,
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Reboot Min",
+      "type": "integer"
+    },
+    "window_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 200000,
+      "title": "Window Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_id",
+    "hostname",
+    "os"
+  ],
+  "title": "Asset",
+  "type": "object"
+}
